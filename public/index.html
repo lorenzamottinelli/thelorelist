@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Lore List</title>
+<meta name="claude:search" content="A bilingual English and Italian city guide to Madrid with personal recommendations. Visitors open saved Google Maps lists, explore a neighbourhood map by mood, tick off dishes to try, see the next dates of weekend markets, browse things to do and see, and sign a guest wall with a drawing and stickers. Colourful illustrated page with a minimal city skyline and a skier racing down a tower, also known as a travel blog, city guide or recs page.">
+<meta name="description" content="Madrid recs from a friend who lives here: where to eat, drink, dance and wander. In English and Italian.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#2b0f35,#ffe9e1);--plum:light-dark(#2b0f35,#1c0823);--rose:light-dark(#ff9dba,#6b1a3f);--gold:light-dark(#ffc04d,#6a3a08);--sky:light-dark(#fff,#2b0f35);--hot:#ff4f3a;--mint:light-dark(#8fe0d0,#124a45);--brick:light-dark(#7dd1c1,#175650);--cream:#ffe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,5.4vw,52px)}h3{font-size:19px;font-weight:800;line-height:1.25}
+a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+section,footer{padding:clamp(44px,7vw,88px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}.lead{max-width:60ch;margin-top:12px}
+html[lang=en] [lang=it],html[lang=it] [lang=en]{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:clamp(640px,92vh,780px);padding:0;overflow:hidden;color:#2b0f35;background:#ffa58c}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.ski{animation:ski 2.6s ease-in-out infinite alternate}@keyframes ski{from{transform:translateX(-30px)}to{transform:translateX(22px)}}
+.hero .in{position:relative;padding:18px max(5vw,18px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border-radius:99px;background:#ffe9e1;color:#2b0f35;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #2b0f35;transition:transform .15s,box-shadow .15s}
+.jump a:hover,.jump a:active{transform:translateY(3px);box-shadow:0 0 0 #2b0f35}.jump svg{width:20px;height:20px;flex:none}
+.mob{display:none}
+#bar{position:fixed;inset:0 0 auto;z-index:20;background:var(--plum);padding:8px max(5vw,14px);transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s;overflow-x:auto;scrollbar-width:none}
+#bar::-webkit-scrollbar{display:none}#bar.on{transform:none;visibility:visible}
+#bar .jump{flex-wrap:nowrap;width:max-content;margin:auto}#bar a{background:none;color:#ffe9e1;box-shadow:none;border:2px solid #ffe9e166;transform:none;font-size:15px;padding:0 13px 0 10px}#bar a[aria-current]{background:#ffc04d;color:#2b0f35;border-color:#ffc04d}
+.lang{display:flex;background:#2b0f35;border-radius:99px;padding:4px}
+.lang button{border:0;background:none;color:#ffe9e1;font-weight:800;font-size:15px;min-width:46px;height:40px;border-radius:99px}
+.lang button{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 9px}.fl{width:20px;height:14px;border-radius:3px;flex:none}
+.lang button[aria-pressed=true]{background:#ffe9e1;color:#2b0f35}
+.hero h1{font-size:clamp(44px,9.4vw,104px);margin-top:clamp(14px,3vw,30px);line-height:.98}
+.hero p{font-size:clamp(17px,2.2vw,22px);font-weight:600;max-width:32ch;margin-top:14px;line-height:1.35}
+@media(max-width:900px){.top .jump{display:none}.hero .top{justify-content:flex-end}.hero .in .mob{display:flex;margin-top:20px;max-width:520px}}
+@media(max-width:380px){.jump.mob a{font-size:14px;gap:4px;padding:0 3px}.jump.mob svg{width:18px}}
+@media(max-width:620px){.hero{height:clamp(740px,94svh,860px)}.hero .in .mob{display:grid;grid-template-columns:repeat(6,1fr)}.mob a{grid-column:span 2}.mob a:nth-child(3){grid-column:span 4;order:1}.mob a:nth-child(5){order:2}.mob a{justify-content:center;padding:0 6px;gap:5px;font-size:15px}.hero>svg{top:auto;height:520px;width:max(100%,568px)}}
+</style>
+<header class="hero" id="top">
+<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Minimal Madrid skyline with a skier racing down the leaning facade of one of the KIO towers">
+<defs>
+<!-- THE SKIER: same drawing for every city. x runs downhill, the snow is y=0. Change --hair, --jacket, --pants, --helmet to restyle her. -->
+<symbol id="skier" viewBox="-110 -125 200 135" width="200" height="135" x="-110" y="-125" overflow="visible">
+<g fill="#fff"><circle cx="-52" cy="-6" r="9"/><circle cx="-68" cy="-11" r="7"/><circle cx="-82" cy="-5" r="5"/><circle cx="-84" cy="-19" r="4"/><circle cx="-98" cy="-10" r="3"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30-50L-20-22" stroke="#2b0f35" stroke-width="3"/>
+<path d="M-42-4H44q9-1 13-10" stroke="#2b0f35" stroke-width="6"/>
+<path d="M1-9h9" stroke="#2b0f35" stroke-width="12"/>
+</g>
+<path d="M-27-41L14-41Q25-38 23-27L14-8Q12-5 8-6L-7-9Q-10-11-9-14L-3-26-22-31Q-32-34-27-41z" fill="var(--pants,#e6d2ac)"/>
+<path d="M-9-14L-7-9 8-6Q12-5 14-8L16-12.500z" fill="#8a7452"/>
+<path d="M-14-36L9-33Q13-32 11-28L5-14" fill="none" stroke="#a88f66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14-31l6 2.500-3 7-6-2.500z" fill="#cdb689"/>
+<path d="M12-88C0-92-8-88-20-93-18-87-15-85-11-84-17-81-22-81-28-82-23-75-15-73-9-74-13-71-16-70-20-70-10-62 6-64 16-72z" fill="var(--hair,#f2c45a)"/>
+<path d="M4-83C-4-84-9-80-18-81M6-76C-1-76-5-71-12-71" fill="none" stroke="#d79a34" stroke-width="2.200" stroke-linecap="round"/>
+<path d="M4-77Q16-79 21-66L15-50 4-33Q0-26-7-28L-27-36Q-32-39-29-46L-10-69Q-4-76 4-77z" fill="var(--jacket,#66723c)"/>
+<path d="M-27-38L-3-28M10-62L-2-40" fill="none" stroke="#46502a" stroke-width="2.500" stroke-linecap="round"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4-65L18-45 34-54" stroke="#4f5a2e" stroke-width="12"/>
+<path d="M44-60L-10-10" stroke="#2b0f35" stroke-width="3"/>
+</g>
+<circle cx="36" cy="-54" r="6.500" fill="#2b0f35"/>
+<path d="M12-96H35Q36-91 40-86.500 41-84.500 37-84 38-80 35-76 32-71 26-72L15-76z" fill="#f3bd9b"/>
+<path d="M27-80.500q5 1.500 9.500-1-1 5.500-5 5.500-3.500 0-4.500-4.500z" fill="#fff" stroke="#2b0f35" stroke-width="1.300" stroke-linejoin="round"/>
+<path d="M4-78Q18-75 33-74.500L30-64Q14-62 2-68z" fill="#e8402f"/>
+<path d="M4-74.500Q18-71.500 32-71.500" fill="none" stroke="#ffc04d" stroke-width="2.200"/><path d="M3-71Q17-67.500 31-68" fill="none" stroke="#3f9b5a" stroke-width="2.200"/>
+<path d="M9-92C17-91 18-84 15-73 7-71 2-77 5-88z" fill="var(--hair,#f2c45a)"/>
+<path d="M4-83C-3-104 9-113 22-112 34-111 39-102 38-94L20-93Q18-83 10-80z" fill="var(--helmet,#2456a6)"/>
+<path d="M14-116h11v5H14z" fill="#2b0f35"/><path d="M6-104q4-5 9-5" fill="none" stroke="#8fb6ee" stroke-width="3" stroke-linecap="round"/>
+<path d="M2-94L22-95" stroke="#efeaf8" stroke-width="5.500"/>
+<path d="M22-102L37-102.500Q42-101 41.500-94L40-86.500Q36-84.500 33-88 30-84 24-85.500 20-87 20-94 20-101 22-102z" fill="#fff"/>
+<path d="M25-99L36-99.500Q39-98 38.500-94L37.500-89.500Q35-89 32.500-91.500 29-88 25.500-88.500 23-90 23-94 23-98 25-99z" fill="#2f9be0"/><path d="M27-96l5-.5" stroke="#bfe6ff" stroke-width="2.200" stroke-linecap="round"/>
+</symbol>
+</defs>
+<circle cx="800" cy="330" r="118" fill="#ffd9a0"/>
+<!-- CITY: MADRID. For a new city, swap this group and the skier's matrix below. -->
+<g fill="#f58a76">
+<path transform="translate(168)" d="M690 640V372l30-14v282zM735 640V352h32v288zM782 640V384l15-34 15 34v256zM828 640V366q15-16 30 0v274z"/>
+<path transform="translate(836)" d="M239 640l5-196h8l5 196zM226 424h44l-7 22h-30zM245 344h6v80h-6z"/>
+<path d="M0 640v-66h60v-22h70v30h90v-24h84v34h110v-20h80v68zM860 640v-70h70v24h90v-40h66v26h114v60z"/>
+</g>
+<g fill="#7a2650">
+<path d="M34 640v-92h54v-52l10-22 10 22v30h14v-78l12-10 6-30 6 30 12 10v78h14v-30l10-22 10 22v52h54v92z"/>
+<path transform="translate(52)" d="M272 640v-62h40v-14h8q15-14 30 0h8v14h40v62z"/>
+</g>
+<g fill="#ff9f86">
+<path d="M52 566h12v18H52zM76 566h12v18H76zM184 566h12v18h-12zM208 566h12v18h-12zM126 470h28v20h-28zM128 640v-38q12-14 24 0v38z"/>
+<path transform="translate(52)" d="M281 640v-40h12v40zM303 640v-42q8-10 16 0v42zM327 640v-46q8-10 16 0v46zM351 640v-42q8-10 16 0v42zM377 640v-40h12v40z"/>
+</g>
+<!-- Edificio Capitol, the round corner of Gran Via -->
+<g transform="matrix(.64 0 0 .64 -146 230.4)">
+<g transform="matrix(1 -0.3 0 1 617 500)"><path d="M0-28h-25v28h-27v160H0z" fill="#8f3160"/><path d="M0-31h-27v4H0zM-25-3h-29v4h29zM0 94h-52v4H0z" fill="#5c1a3e"/><path d="M-11 -20h6v10h-6zM-21 -20h6v10h-6zM-11 8h6v10h-6zM-22 8h6v10h-6zM-35 8h6v10h-6zM-46 8h6v10h-6zM-11 25h6v10h-6zM-22 25h6v10h-6zM-35 25h6v10h-6zM-46 25h6v10h-6zM-11 42h6v10h-6zM-22 42h6v10h-6zM-35 42h6v10h-6zM-46 42h6v10h-6zM-11 59h6v10h-6zM-22 59h6v10h-6zM-35 59h6v10h-6zM-46 59h6v10h-6zM-11 76h6v10h-6zM-22 76h6v10h-6zM-35 76h6v10h-6zM-46 76h6v10h-6z" fill="#ffb59a"/><path d="M-12.5 -13h9v3.500h-9zM-22.5 -13h9v3.500h-9zM-12.5 15h9v3.500h-9zM-23.5 15h9v3.500h-9zM-36.5 15h9v3.500h-9zM-47.5 15h9v3.500h-9zM-12.5 32h9v3.500h-9zM-23.5 32h9v3.500h-9zM-36.5 32h9v3.500h-9zM-47.5 32h9v3.500h-9zM-12.5 49h9v3.500h-9zM-23.5 49h9v3.500h-9zM-36.5 49h9v3.500h-9zM-47.5 49h9v3.500h-9zM-12.5 66h9v3.500h-9zM-23.5 66h9v3.500h-9zM-36.5 66h9v3.500h-9zM-47.5 66h9v3.500h-9zM-12.5 83h9v3.500h-9zM-23.5 83h9v3.500h-9zM-36.5 83h9v3.500h-9zM-47.5 83h9v3.500h-9z" fill="#2b0f35"/><path d="M-14 160v-49q5-9 10 0v49zM-30 160v-49q5-9 10 0v49zM-46 160v-49q5-9 10 0v49z" fill="#2b0f35"/></g>
+<g transform="matrix(1 0.3 0 1 683 500)"><path d="M0-28h25v28h27v160H0z" fill="#651d45"/><path d="M0-31h27v4H0zM25-3h29v4h-29zM0 94h52v4H0z" fill="#8f3160"/><path d="M5 -20h6v10h-6zM15 -20h6v10h-6zM5 8h6v10h-6zM16 8h6v10h-6zM29 8h6v10h-6zM40 8h6v10h-6zM5 25h6v10h-6zM16 25h6v10h-6zM29 25h6v10h-6zM40 25h6v10h-6zM5 42h6v10h-6zM16 42h6v10h-6zM29 42h6v10h-6zM40 42h6v10h-6zM5 59h6v10h-6zM16 59h6v10h-6zM29 59h6v10h-6zM40 59h6v10h-6zM5 76h6v10h-6zM16 76h6v10h-6zM29 76h6v10h-6zM40 76h6v10h-6z" fill="#ffb59a"/><path d="M3.5 -13h9v3.500h-9zM13.5 -13h9v3.500h-9zM3.5 15h9v3.500h-9zM14.5 15h9v3.500h-9zM27.5 15h9v3.500h-9zM38.5 15h9v3.500h-9zM3.5 32h9v3.500h-9zM14.5 32h9v3.500h-9zM27.5 32h9v3.500h-9zM38.5 32h9v3.500h-9zM3.5 49h9v3.500h-9zM14.5 49h9v3.500h-9zM27.5 49h9v3.500h-9zM38.5 49h9v3.500h-9zM3.5 66h9v3.500h-9zM14.5 66h9v3.500h-9zM27.5 66h9v3.500h-9zM38.5 66h9v3.500h-9zM3.5 83h9v3.500h-9zM14.5 83h9v3.500h-9zM27.5 83h9v3.500h-9zM38.5 83h9v3.500h-9z" fill="#2b0f35"/><path d="M4 160v-49q5-9 10 0v49zM20 160v-49q5-9 10 0v49zM36 160v-49q5-9 10 0v49z" fill="#2b0f35"/></g>
+<path d="M649 372v-17h2v17zM641 385v-13h18v13z" fill="#5c1a3e"/><path d="M630 408v-20h40v20z" fill="#7a2650"/><path d="M625 383h50v6h-50zM638 369h24v4h-24z" fill="#b04a78"/><path d="M634 393h4v14h-4zM643 393h4v14h-4zM653 393h4v14h-4zM662 393h4v14h-4z" fill="#ffb59a"/>
+<path d="M614 640V414q0-6 7-6h58q7 0 7 6v226z" fill="#7a2650"/><path d="M614 640V414q0-6 7-6h9v232z" fill="#a03c6c"/><path d="M686 640V414q0-6-7-6h-7v232z" fill="#5c1a3e"/>
+<path d="M616 480q34 8 68 0v6q-34 8 -68 0zM616 493q34 8 68 0v6q-34 8 -68 0zM616 506q34 8 68 0v6q-34 8 -68 0zM616 519q34 8 68 0v6q-34 8 -68 0zM616 532q34 8 68 0v6q-34 8 -68 0zM616 545q34 8 68 0v6q-34 8 -68 0zM616 558q34 8 68 0v6q-34 8 -68 0zM616 571q34 8 68 0v6q-34 8 -68 0zM616 584q34 8 68 0v6q-34 8 -68 0z" fill="#ffb59a"/><path d="M630 480h2.500v117h-2.500zM648.75 480h2.500v117h-2.500zM667.5 480h2.500v117h-2.500z" fill="#7a2650"/>
+<path d="M609 596q41 11 82 0v9q-41 11-82 0z" fill="#ffd34d"/><path d="M620 640v-31q30 6 60 0v31z" fill="#2b0f35"/>
+<path d="M608 415q42 10 84 0v54q-42 10 -84 0z" fill="#2b0f35"/><g fill="none" stroke-width="4.500" stroke-linecap="round"><path d="M615 425q35 8.500 70 0" stroke="#ff4f3a"/><path d="M615 434q35 8.500 70 0" stroke="#ff9a3d"/><path d="M615 443q35 8.500 70 0" stroke="#ffd34d"/><path d="M615 452q35 8.500 70 0" stroke="#5fd6bf"/><path d="M615 461q35 8.500 70 0" stroke="#6aa5ff"/></g>
+<g fill="#fff"><circle cx="630" cy="456" r="4.500"/><circle cx="642" cy="446" r="3"/><circle cx="654" cy="455" r="5.500"/><circle cx="668" cy="442" r="4"/><circle cx="650" cy="434" r="2.500"/></g>
+</g>
+<!-- Edificio Metropolis -->
+<g transform="matrix(1.12 0 0 1.12 650 -76.8)">
+<g transform="matrix(1 -0.22 0 1 -21 522)"><path d="M0 0h-27v140H0z" fill="#8f3160"/><path d="M0-16h-22l-4 16H0z" fill="#2b0f35"/><path d="M0-2h-29v5H0zM0 76h-28v4H0z" fill="#5c1a3e"/><path d="M-9-4v-5q2.500-4 5 0v5zM-19-4v-5q2.500-4 5 0v5zM-9.5 10h5.500v11h-5.500zM-21.0 10h5.500v11h-5.500zM-9.5 31h5.500v11h-5.500zM-21.0 31h5.500v11h-5.500zM-9.5 52h5.500v11h-5.500zM-21.0 52h5.500v11h-5.500z" fill="#ffb59a"/><path d="M-11.0 18h8.500v3.500h-8.500zM-22.5 18h8.500v3.500h-8.500zM-11.0 39h8.500v3.500h-8.500zM-22.5 39h8.500v3.500h-8.500zM-11.0 60h8.500v3.500h-8.500zM-22.5 60h8.500v3.500h-8.500zM-11 140v-49q4-7 8 0v49zM-23 140v-49q4-7 8 0v49z" fill="#2b0f35"/></g>
+<g transform="matrix(1 0.22 0 1 21 522)"><path d="M0 0h27v140H0z" fill="#651d45"/><path d="M0-16h22l4 16H0z" fill="#2b0f35"/><path d="M0-2h29v5H0zM0 76h28v4H0z" fill="#8f3160"/><path d="M4-4v-5q2.500-4 5 0v5zM14-4v-5q2.500-4 5 0v5zM4 10h5.500v11h-5.500zM15.5 10h5.500v11h-5.500zM4 31h5.500v11h-5.500zM15.5 31h5.500v11h-5.500zM4 52h5.500v11h-5.500zM15.5 52h5.500v11h-5.500z" fill="#ffb59a"/><path d="M2.5 18h8.500v3.500h-8.500zM14.0 18h8.500v3.500h-8.500zM2.5 39h8.500v3.500h-8.500zM14.0 39h8.500v3.500h-8.500zM2.5 60h8.500v3.500h-8.500zM14.0 60h8.500v3.500h-8.500zM3 140v-49q4-7 8 0v49zM15 140v-49q4-7 8 0v49z" fill="#2b0f35"/></g>
+<path d="M-23 640V520h46v120z" fill="#7a2650"/><path d="M-23 640V520h10v120z" fill="#a03c6c"/><path d="M13 640V520h10v120z" fill="#5c1a3e"/>
+<path d="M-17 590v-44q5-6 9 0v44zM-4.500 590v-44q4.500-6 9 0v44zM8 590v-44q5-6 9 0v44z" fill="#2b0f35"/><path d="M-22 536h4v58h-4zM-7.500 536h3.500v58h-3.500zM4 536h3.500v58H4zM18 536h4v58h-4z" fill="#ffb59a"/><path d="M-26 530q26 7 52 0v6q-26 7-52 0zM-26 592q26 7 52 0v6q-26 7-52 0z" fill="#b04a78"/><path d="M-9 640v-24q9-14 18 0v24z" fill="#2b0f35"/>
+<path d="M-19 526v-36h38v36q-19 5-38 0z" fill="#7a2650"/><path d="M-19 526v-36h8v37z" fill="#a03c6c"/><g fill="#2b0f35"><circle cx="-10" cy="508" r="4"/><circle cx="0" cy="509" r="4.500"/><circle cx="10" cy="508" r="4"/></g><g fill="#ffb59a"><path d="M-25 530v-12q3-4 6 0v12zM19 530v-12q3-4 6 0v12z"/><circle cx="-22" cy="513" r="3"/><circle cx="22" cy="513" r="3"/></g><path d="M-23 486q23 6 46 0v5q-23 6-46 0z" fill="#b04a78"/>
+<path d="M-20 487C-21 456-13 440 0 438 13 440 21 456 20 487q-20 5-40 0z" fill="#2b0f35"/><path d="M-12 488C-13 462-8 446-1 439M12 488C13 462 8 446 1 439M0 489V439" fill="none" stroke="#ffd34d" stroke-width="2"/><path d="M-19 471q5 6 8 1 6 6 11 1 5 5 11-1 3 5 8-1" fill="none" stroke="#ffd34d" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M-7 440v-5H7v5zM-4 435v-9h8v9z" fill="#b04a78"/><path d="M-3 427L-2 409q2-3 4 0l1 18zM-1 411C-5 400-12 393-24 389-24 395-21 400-17 404-12 410-7 414-1 419zM1 411C5 400 12 393 24 389 24 395 21 400 17 404 12 410 7 414 1 419z" fill="#2b0f35"/><path d="M-20 394Q-12 400-5 411M20 394Q12 400 5 411" fill="none" stroke="#8f3160" stroke-width="1.200"/><circle cy="404" r="3.200" fill="#2b0f35"/>
+</g>
+<path d="M430 640L540 340h86L516 640zM870 640L760 340h-86L784 640z" fill="#2b0f35"/>
+<g stroke="#8a3b68" stroke-width="3" fill="none"><path d="M461 640L571 340M485 640L595 340M839 640L729 340M815 640L705 340M474 520h86M518 400h86M826 520h-86M782 400h-86"/></g>
+<path d="M430 640L540 340l-4-10q8-7 16-5h66q10 0 8 15h-74L444 640z" fill="#fff"/>
+<path d="M674 340q-2-15 8-15h70q8 0 8 15z" fill="#fff"/>
+<g transform="matrix(-.482 1.315 1.315 .482 483 490)"><g class="ski"><use href="#skier"/></g></g>
+<path d="M0 640q300-16 600-4t600-2v66H0z" fill="#2b0f35"/>
+</svg>
+<div class="in">
+<div class="top"><nav class="jump" aria-label="Sections"></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><path d="M0 0h30v20H0z" fill="#1f3a8a"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#d8203a" stroke-width="1.600"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="7"/><path d="M15 0v20M0 10h30" stroke="#d8203a" stroke-width="4"/></svg>EN</button><button data-l="it" aria-pressed="false"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><path d="M0 0h10v20H0z" fill="#008c45"/><path d="M10 0h10v20H10z" fill="#fff"/><path d="M20 0h10v20H20z" fill="#cd212a"/></svg>IT</button></div></div>
+<h1>The Lore List</h1>
+<p><span lang="en">MAD lore: my Madrid recs, from first vermut to last club. Claudio and I have made something for you.</span><span lang="it">MAD lore: le mie dritte su Madrid, dal primo vermut all’ultimo club. Io e Claudio abbiamo preparato qualcosa per voi.</span></p>
+<nav class="jump mob" aria-label="Sections"></nav>
+</div>
+</header>
+<nav id="bar" aria-label="Sections" inert><div class="jump"></div></nav>
+
+<style>
+#maps{background:var(--plum);color:var(--cream)}
+.lists{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.lists a{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;text-decoration:none;color:#2b0f35;background:var(--c);border-radius:22px;padding:22px 20px;height:100%;transition:transform .15s}
+.lists a:hover{transform:translateY(-3px)}
+.lists b{display:block;font:400 25px/1.1 "Dela Gothic One",Impact,sans-serif}
+.lists p{margin-top:8px;font-size:16px;line-height:1.4}.lists u{display:inline-block;margin-top:12px;font-weight:800}
+</style>
+<section id="maps"><div class="in">
+<h2><span lang="en">My Madrid maps</span><span lang="it">Le mie mappe di Madrid</span></h2>
+<p class="lead"><span lang="en">Eight Google Maps lists I actually use and keep updated. Open one and hit save.</span><span lang="it">Otto liste Google Maps che uso davvero e tengo aggiornate. Aprile e salvale.</span></p>
+<ul class="lists" id="lists"></ul>
+</div></section>
+
+<style>
+#barrios{background:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips button{min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid var(--ink);background:none;font-weight:800;font-size:16px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--sky)}
+.mapbox{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:24px}
+#hood{width:100%;display:block;max-width:640px}
+#hood g[role]{cursor:pointer;outline:none;transition:opacity .2s}#hood g[role].off{opacity:.18}
+#hood polygon{stroke:var(--sky);stroke-width:4.5;stroke-linejoin:round}#hood .bg{fill:color-mix(in srgb,var(--ink) 9%,var(--sky))}
+#hood text{fill:#2b0f35;text-anchor:middle;font-size:14.500px}#hood .nm{font-size:15.500px;font-weight:800}
+#hood .sm text{font-size:13px}#hood .mu text:not(.nm){font-size:12px}#hood .sm .nm{font-size:13.500px}
+#hood g[aria-pressed=true] polygon{fill:var(--hot)}
+#hood g[role]:focus-visible polygon{stroke:var(--ink)}
+.mapw{position:relative;max-width:640px}#where{position:absolute;top:10px;right:10px;min-height:44px;padding:6px 14px 6px 11px;display:flex;align-items:center;gap:7px;border:0;border-radius:99px;background:#2b0f35;color:#ffe9e1;font-weight:800;font-size:15px}
+#me[hidden]{display:none}#wmsg{font-weight:600;margin-top:12px}#wmsg:empty{display:none}.key{display:flex;align-items:center;gap:8px;font-weight:600}.key+.note{margin-top:4px}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.8s ease-out infinite}}@keyframes pulse{from{transform:scale(1);opacity:.55}to{transform:scale(3);opacity:0}}
+#card[hidden]{display:none}#card{border-radius:22px;padding:26px 24px;background:var(--c);color:#2b0f35}
+#card h3{font:400 clamp(28px,3.6vw,40px)/1.05 "Dela Gothic One",Impact,sans-serif}
+#card b{display:block;margin-top:8px;font-size:19px}#card p{margin-top:12px}
+#card ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}#card li{border:2px solid #2b0f35;border-radius:99px;padding:3px 12px;font-weight:600;font-size:15px}
+#card a{display:inline-block;margin-top:12px;padding:8px 0;font-weight:800}
+.note{font-size:15px;margin-top:14px}
+@media(max-width:820px){.mapbox{grid-template-columns:minmax(0,1fr)}.mapw{width:calc(100vw - 8px);margin-left:calc(4px - max(5vw,18px))}}
+</style>
+<section id="barrios"><div class="in">
+<h2><span lang="en">Which barrio for what</span><span lang="it">Che barrio per cosa</span></h2>
+<p class="lead"><span lang="en">Pick a mood or tap a neighbourhood.</span><span lang="it">Scegli cosa ti va o tocca un quartiere.</span></p>
+<div class="chips" id="moods"></div>
+<div class="mapbox"><div><div class="mapw"><svg id="hood" viewBox="0 0 400 575" role="group" aria-label="Madrid neighbourhood map"></svg><button id="where"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span lang="en">Where am I?</span><span lang="it">Dove sono io?</span></button></div><p id="wmsg" aria-live="polite"></p><p class="note" id="priv"><span lang="en">“Where am I?” asks for your permission first. Your location stays on your phone: I never see it, and it’s never saved.</span><span lang="it">“Dove sono io?” ti chiede prima il permesso. La tua posizione resta sul tuo telefono: io non la vedo mai e non viene salvata.</span></p>
+<p class="note key"><svg viewBox="-12 -11 24 22" width="24" height="22" aria-hidden="true"><path d="M-9 1L0-8 9 1M-6-1V8H6V-1" fill="#fff" stroke="#2b0f35" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 5.500C-5 2-3-2 0 .5 3-2 5 2 0 5.500z" fill="#ff4f3a"/></svg><span lang="en">Lore’s home</span><span lang="it">Casa di Lore</span></p>
+</div>
+<div id="card" aria-live="polite"></div></div>
+</div></section>
+
+<section id="do"><div class="in">
+<h2><span lang="en">Things to do and visit</span><span lang="it">Da fare e visitare</span></h2>
+<p class="lead"><span lang="en">The main sights are all on one map. Below, what you need to know before you go, plus a few extra ideas.</span><span lang="it">I posti principali sono tutti su una mappa. Qui sotto, quello che serve sapere prima di andare e qualche idea in più.</span></p>
+<a class="cta" id="all" href="https://maps.app.goo.gl/h627CRcUfiHru5Nv9"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-5-6-7-8-7-12a7 7 0 0 1 14 0c0 4-2 6-7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><span lang="en">Open the map</span><span lang="it">Apri la mappa</span></a>
+<h3 class="g"><span lang="en">Around town</span><span lang="it">In giro</span></h3><ul class="rows" id="todo"></ul>
+<h3 class="g"><span lang="en">Museums and the Royal Palace</span><span lang="it">Musei e Palacio Real</span></h3>
+<p class="lead"><span lang="en">Try to see at least one of the Prado, the Reina Sofía and the Thyssen. Also perfect if it rains or it’s 40°.</span><span lang="it">Prova a vedere almeno uno tra Prado, Reina Sofía e Thyssen. Perfetti anche se piove o ci sono 40°.</span></p>
+<ul class="rows" id="ins"></ul>
+<h3 class="g"><span lang="en">Eat in a neighbourhood market</span><span lang="it">Mangiare in un mercato di quartiere</span></h3>
+<p class="lead"><span lang="en">For lunch or dinner: food stalls and little restaurants among the fruit and fish counters. Pick one near you and tap it to open it in Maps.</span><span lang="it">A pranzo o a cena: banchi e piccoli ristoranti in mezzo a frutta e pesce. Scegli quello più vicino e toccalo per aprirlo in Maps.</span></p>
+<div id="eatmk"></div>
+<h3 class="g"><span lang="en">Sunset and views</span><span lang="it">Tramonto e vista</span></h3><ul class="rows" id="out"></ul>
+<h3 class="g"><span lang="en">A different night out</span><span lang="it">Una serata alternativa</span></h3><ul class="rows" id="night"></ul>
+<h3 class="g"><span lang="en">Weekend markets</span><span lang="it">Mercatini del weekend</span></h3>
+<p class="lead"><span lang="en">Next dates follow the usual schedule. Double-check before you go, especially around holidays.</span><span lang="it">Le prossime date seguono il calendario abituale. Ricontrolla prima di andare, soprattutto nei festivi.</span></p>
+<ul class="rows" id="markets"></ul>
+</div></section>
+
+<style>
+#eat{background:var(--rose)}
+.score{display:flex;align-items:center;gap:14px;margin-top:22px;font-weight:800}
+.bar{flex:1;max-width:420px;height:14px;border-radius:99px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hot);transition:width .25s}
+#eat h3{margin-top:28px}
+.food{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.food button{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;padding:8px 18px 8px 12px;border:2px solid var(--ink);background:none;border-radius:26px;font-weight:800;line-height:1.2}
+.food small{display:block;font-size:14px;font-weight:400;margin-top:2px}
+.food svg{flex:none;width:24px;height:24px}.food path{opacity:0}
+.food [aria-pressed=true]{background:var(--ink);color:var(--rose)}.food [aria-pressed=true] path{opacity:1}
+.tip{margin-top:32px;max-width:62ch}
+</style>
+<section id="eat"><div class="in">
+<h2><span lang="en">Eat your way through it</span><span lang="it">Da provare almeno una volta</span></h2>
+<p class="lead"><span lang="en">Tap what you’ve tried. Your list stays saved on this device.</span><span lang="it">Tocca quello che hai già provato. La lista resta salvata su questo dispositivo.</span></p>
+<div class="score"><div class="bar"><i id="fill"></i></div><span id="count" aria-live="polite"></span></div><p id="nudge" aria-live="polite"></p>
+<h3><span lang="en">Proper Madrid</span><span lang="it">Proprio di Madrid</span></h3><div class="food" id="f2"></div>
+<h3><span lang="en">To eat</span><span lang="it">Da mangiare</span></h3><div class="food" id="f0"></div>
+<h3><span lang="en">To drink</span><span lang="it">Da bere</span></h3><div class="food" id="f1"></div>
+<p class="tip"><strong>Mercadona</strong> <span lang="en">is the supermarket you want: good, cheap, everywhere. In Spain it’s basically a religion.</span><span lang="it">è il supermercato giusto: buono, economico, ovunque. In Spagna è praticamente una religione.</span></p>
+</div></section>
+
+<style>
+#do{color-scheme:light;color:var(--ink);background:var(--gold)}
+.rows{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px}
+.rows li{border-top:2px solid var(--ink);padding:16px 0 24px}
+.rows p{margin-top:6px}.rows em{font-style:normal;font-weight:600;font-size:15px;display:block;margin-top:2px}
+.rows a{display:inline-block;padding:8px 0;font-weight:800}
+.flag{display:inline-block;margin-top:8px;background:var(--hot);color:#2b0f35;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}.go{display:flex;flex-wrap:wrap;gap:0 20px}
+.pins{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.pins a{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:7px 18px 7px 13px;border:2px solid var(--ink);border-radius:26px;font-weight:800;line-height:1.15;text-decoration:none;color:inherit}.pins svg{width:22px;height:22px;flex:none}.pins small{display:block;font-size:14px;font-weight:600;margin-top:2px}.pins a:hover{background:var(--ink);color:var(--gold)}
+.rows .date{display:inline-block;margin-top:10px;background:var(--plum);color:var(--cream);border-radius:99px;padding:5px 14px;font-weight:800;font-size:15px}
+.rows h4{margin:0;font-size:19px;line-height:1.25}
+</style>
+<style>
+#do h3.g{font:400 clamp(26px,3.6vw,34px)/1.1 "Dela Gothic One",Impact,sans-serif;margin-top:clamp(36px,5vw,56px)}#do .rows{margin-top:18px}#all{margin-top:22px}
+footer{background:var(--hot);color:#2b0f35}footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:end}
+footer h2{color:inherit}footer a{font-weight:800;display:inline-block;padding:10px 0}
+</style>
+
+
+<style>
+#sign{background:var(--mint);background-image:linear-gradient(var(--brick) 2px,transparent 2px),linear-gradient(90deg,var(--brick) 2px,transparent 2px);background-size:100% 44px,88px 100%}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:10px 26px;border:0;border-radius:99px;background:var(--hot);color:#2b0f35;font-weight:800;font-size:18px;text-decoration:none}
+.strip{display:flex;gap:16px;margin:26px 0;flex-wrap:wrap}.strip .stk{width:clamp(120px,28vw,170px)}
+.stk{position:relative;background:#fff;color:#2b0f35;border-radius:20px;padding:10px 10px 12px;transform:rotate(var(--r,0deg));box-shadow:0 3px 0 #2b0f3533;overflow-wrap:anywhere}
+.stk svg{display:block;width:100%;height:auto;border-radius:13px}.stk b{display:block;margin-top:8px;line-height:1.2}.stk p{font-size:15px;line-height:1.3;margin-top:3px}
+.stk.no{background:none;border:3px dashed var(--ink);color:var(--ink);box-shadow:none;aspect-ratio:1;display:grid;place-content:center;text-align:center;font-weight:800;line-height:1.2}
+#fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 4px 18px #2b0f3566;transition:transform .25s,visibility .25s}#fab.hide{transform:translateY(120px);visibility:hidden}
+#nudge:empty{display:none}#nudge{margin-top:16px;font-weight:600}
+#sheet{position:fixed;inset:auto 0 0;z-index:6;background:var(--plum);color:var(--cream);padding:24px max(5vw,18px) max(24px,env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0}#sheet[hidden]{display:none}
+#sheet h2{font-size:28px}#sheet .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}#sheet .later{min-height:54px;border:0;background:none;padding:0 14px;font-weight:600;text-decoration:underline}
+</style>
+<section id="sign"><div class="in">
+<h2><span lang="en">Did this help? Sign the wall</span><span lang="it">Ti è servito? Firma il muro</span></h2>
+<p class="lead"><span lang="en">Everyone who survives Madrid leaves a sticker. Draw something, add an emoji or a photo, done in ten seconds.</span><span lang="it">Chi sopravvive a Madrid lascia uno sticker. Disegna qualcosa, aggiungi un’emoji o una foto: dieci secondi.</span></p>
+<div class="strip" id="strip"></div>
+<a class="cta" href="#wall"><span lang="en">Leave my sticker</span><span lang="it">Lascia il mio sticker</span></a>
+</div></section>
+
+<footer><div class="in"><div><h2><span lang="en">Next city: loading</span><span lang="it">Prossima città: in arrivo</span></h2>
+<p class="lead"><span lang="en">Madrid is chapter one. More lore soon: Den Haag, Delft, Vancouver.</span><span lang="it">Madrid è il primo capitolo. Presto altre dritte: Den Haag, Delft, Vancouver.</span></p></div>
+<a href="#top"><span lang="en">Back to the top</span><span lang="it">Torna su</span></a></div></footer>
+
+<a class="cta hide" id="fab" href="#wall"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg><span id="fabt"></span></a>
+<div id="sheet" role="dialog" aria-labelledby="sh" hidden><h2 id="sh"><span lang="en">Back from Madrid?</span><span lang="it">Com’è andata a Madrid?</span></h2>
+<p class="lead"><span lang="en">If the list helped, leave a sticker on the wall.</span><span lang="it">Se la lista ti è servita, lascia uno sticker sul muro.</span></p>
+<div class="act"><a class="cta" href="#wall"><span lang="en">Sign the wall</span><span lang="it">Firma il muro</span></a><button class="later" id="later"><span lang="en">Not now</span><span lang="it">Non ora</span></button></div></div>
+
+<style>
+body.w>:not(#wall){display:none!important}body:not(.w)>#wall{display:none}
+#wall{min-height:100vh;padding:0;background:var(--mint);background-image:linear-gradient(var(--brick) 2px,transparent 2px),linear-gradient(90deg,var(--brick) 2px,transparent 2px);background-size:100% 44px,88px 100%}
+#wall .in{padding:18px max(5vw,18px) 72px}#wall h1{font-size:clamp(36px,7vw,72px);margin-top:26px}
+.back{font-weight:800;padding:10px 0}
+.make{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--plum);color:var(--cream);border-radius:28px;padding:clamp(16px,3vw,32px);margin-top:26px}
+@media(max-width:760px){.make{grid-template-columns:minmax(0,1fr)}}
+.make button{min-height:46px;border:2px solid var(--cream);background:none;border-radius:99px;font-weight:800;font-size:16px;padding:6px 14px}
+.make button[aria-pressed=true]{background:var(--cream);color:#2b0f35}
+#pad{position:relative;background:#fff center/cover;border-radius:20px;overflow:hidden}#pad>svg{display:block;width:100%;height:auto}#pad{touch-action:none;cursor:crosshair}#pad text{cursor:grab}
+#hint{position:absolute;inset:0;display:grid;place-content:center;color:#7a5f82;font-weight:600;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.make .sw{width:44px;min-height:44px;padding:0;background:var(--c)}.make .sw[aria-pressed=true]{background:var(--c);outline:4px solid var(--cream);outline-offset:2px;border-color:#2b0f35}
+.make label,.make .lb{display:block;font-weight:800;margin:0 0 8px}.make .lb:not(:first-child),.make label:not(:first-child){margin-top:20px}
+.make input{width:100%;min-height:50px;font:600 17px Figtree,system-ui,sans-serif;border:0;border-radius:14px;padding:10px 14px;background:#fff;color:#2b0f35}
+#photo button{display:inline-flex;align-items:center;gap:8px}.make .em{width:48px;min-height:48px;padding:0;font-size:25px;border-color:transparent}.make .em[aria-pressed=true]{border-color:var(--cream);background:#ffffff2e}
+#send{margin-top:22px;width:100%;min-height:58px;background:var(--hot);border:0;font-size:19px;color:#2b0f35}#send:disabled{opacity:.55}
+#msg{margin-top:12px;font-weight:600;min-height:1.5em}.small{font-size:15px}
+#board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,170px),1fr));gap:26px 18px;margin-top:34px;align-items:start}
+#board .new{outline:4px solid var(--hot)}#total{margin-top:44px}
+#more{margin-top:28px;min-height:50px;border:2px solid var(--ink);background:none;border-radius:99px;font-weight:800;padding:8px 24px}#more[hidden]{display:none}
+</style>
+<main id="wall"><div class="in">
+<div class="top"><a class="back" href="#top"><span lang="en">Back to the list</span><span lang="it">Torna alla lista</span></a><div class="lang" role="group" aria-label="Language"><button data-l="en"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><path d="M0 0h30v20H0z" fill="#1f3a8a"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#d8203a" stroke-width="1.600"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="7"/><path d="M15 0v20M0 10h30" stroke="#d8203a" stroke-width="4"/></svg>EN</button><button data-l="it"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><path d="M0 0h10v20H0z" fill="#008c45"/><path d="M10 0h10v20H10z" fill="#fff"/><path d="M20 0h10v20H20z" fill="#cd212a"/></svg>IT</button></div></div>
+<h1><span lang="en">The wall</span><span lang="it">Il muro</span></h1>
+<p class="lead"><span lang="en">If you came to visit me, leave your mark!</span><span lang="it">Se sei venuto a trovarmi lascia il segno!</span></p>
+<div class="make" id="make">
+<div><div id="pad"></div><div class="tools" id="tools"></div>
+<div class="tools" id="photo"></div><input type="file" id="file" accept="image/*" hidden>
+<p class="lb"><span lang="en">Tap a sticker, then drag it around</span><span lang="it">Tocca uno sticker e trascinalo dove vuoi</span></p><div class="tools" id="emo" style="margin-top:0"></div></div>
+<div><label for="nm"><span lang="en">Name or nickname</span><span lang="it">Nome o soprannome</span></label><input id="nm" maxlength="24" autocomplete="nickname">
+<label for="tx"><span lang="en">Your Madrid in one line (optional)</span><span lang="it">La tua Madrid in una riga (facoltativo)</span></label><input id="tx" maxlength="80">
+<div class="tools" id="quick"></div>
+<button id="send"><span lang="en">Stick it on the wall</span><span lang="it">Attaccalo al muro</span></button>
+<p id="msg" role="status"></p>
+<p class="small"><span lang="en">Everyone can see the wall: a first name is plenty, and only post photos of people who are fine with it.</span><span lang="it">Il muro lo vedono tutti: basta il nome, senza cognome, e nelle foto solo chi è d’accordo.</span></p></div>
+</div>
+<h2 id="total"></h2><p class="lead small" id="mode"></p>
+<div id="board"></div><button id="more" hidden><span lang="en">Show more</span><span lang="it">Mostra altri</span></button>
+</div></main>
+
+
+<script>
+{
+/* EDIT HERE. Every text is a pair: [English, Italian]. */
+const LISTS=[
+ {n:["Restaurants","Ristoranti"],u:"https://maps.app.goo.gl/HMstu81XVKRm7GZU6?g_st=i",c:"#ff8a6b",i:"M9 4v9a4 4 0 0 0 8 0V4M13 4v32M29 36V4c-6 3-7 10-7 17h7",t:["Yes, there are a lot. Pick your area and look there.","Sì, sono tanti. Scegli in base alla zona e guarda lì."]},
+ {n:["Date night","Date night"],u:"https://maps.app.goo.gl/vjmPvXcgzY8vEiXZ7",c:"#ff7f8a",i:"M20 24c-7 0-10-5-9-14 3 0 5 1 6 3 1-4 2-7 3-8 1 1 2 4 3 8 1-2 3-3 6-3 1 9-2 14-9 14zM20 24v13M20 33c-5 0-8-2-9-6 5 0 8 2 9 6M20 31c1-4 4-6 8-6 0 4-3 6-8 6",t:["For spoiling yourselves a little.","Per viziarsi un pochino."]},
+ {n:["Tabernas & beers","Tabernas e birre"],u:"https://maps.app.goo.gl/qm1BhTQALZ66GhcDA?g_st=i",c:"#ffc04d",i:"M8 12h18v22H8zM26 17h5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-5M8 12q0-6 6-6 3-3 7 0 5 0 5 6M14 19v9M20 19v9",t:["Pinchos, tapas and cold beer, the Madrid way.","Pinchos, tapas e birra fredda, alla madrilena."]},
+ {n:["Brunch","Brunch"],u:"https://maps.app.goo.gl/M3TB97r3zACr7LqP9?g_st=i",c:"#ffb0c8",i:"M6 14h22v10a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9zM28 17h3a4 4 0 0 1 0 9h-4M13 9q-2-3 0-5M20 9q-2-3 0-5",t:["For slow mornings and mild hangovers.","Per mattine lente e postumi leggeri."]},
+ {n:["Cocktail bars","Cocktail bar"],u:"https://maps.app.goo.gl/6yVQ8PnRLMnHG3ST9?g_st=i",c:"#8fe0d0",i:"M5 7h30L20 23zM20 23v12M12 35h16M11 13h18",t:["For pre-drinks, dates and one last round.","Per il pre-serata, un appuntamento o l’ultimo giro."]},
+ {n:["Party & clubs","Party e club"],u:"https://maps.app.goo.gl/gXjd95pVzTzsp1RDA?g_st=i",c:"#ff7fa8",i:"M20 3v7M20 10a13 13 0 1 0 .1 0M7 23h26M20 10q-9 13 0 26M20 10q9 13 0 26",t:["For when you’re not going home early. Sleep is for Sunday.","Per quando non si torna presto. Si dorme domenica."]},
+ {n:["Karaoke","Karaoke"],u:"https://maps.app.goo.gl/TV8My6qQzvJYkknr7",c:"#c9b6ff",i:"M27 4a9 9 0 1 1-.1 0M20 19 6 35M18 10l12 12",t:["On stage in front of everyone or in a private room with your people. Main character energy either way.","Sul palco davanti a tutti o in saletta privata con i tuoi. In ogni caso, protagonisti."]},
+ {n:["Shopping","Shopping"],u:"https://maps.app.goo.gl/oFJdU5KGsf3z9Qgs9?g_st=i",c:"#a9d3ff",i:"M7 14h26l-2 22H9zM14 19v-7a6 6 0 0 1 12 0v7",t:["Clothes, concept stores, gift shops, bookshops and markets. Leave some room in your suitcase.","Vestiti, concept store, negozi di regali, librerie e mercatini. Lascia un po’ di posto in valigia."]}
+];
+const MOODS={sights:["Sightseeing","Turismo"],date:["Date night","Date night"],brunch:["Brunch","Brunch"],beers:["Beers & tapas","Birre e tapas"],cocktails:["Cocktails","Cocktail"],party:["Party","Party"],art:["Art & culture","Arte e cultura"],park:["Parks","Parchi"],market:["Markets","Mercatini"],shop:["Shopping","Shopping"]};
+const MC={date:"#ff9aa8",sights:"#ffc04d",brunch:"#ffb0c8",beers:"#ff9f7d",cocktails:"#8fe0d0",party:"#c9b6ff",art:"#a9d3ff",park:"#b9e08f",market:"#ffe08a",shop:"#ffa8dc"};
+/* where a filter opens when no barrio has it as its first mood */
+/* n name lines, p polygon, c label centre, k moods (first one gives the colour), s short main thing, t text, m Google Maps search */
+const HOODS=[
+ {z:1,n:["Moncloa"],p:"-4,0 23,0 47,97 101,106 82,150 89,179 68,207 81,219 50,254 15,254 -4,204",c:[36,165],k:["party","beers"],s:[["Student","bars"],["Bar da","studenti"]],t:["University area. Cheap bars, nothing fancy, always a night out going on.","Zona universitaria. Bar economici, niente di elegante, si esce sempre."],m:"Moncloa Madrid"},
+ {n:["Chamberí"],p:"23,0 47,97 101,106 190,114 228,76 251,66 337,64 341,35 341,0",c:[147,42],k:["beers","party","date"],s:[["Dinner & drinks"],["Cena e drink"]],t:["Calle de Ponzano is the street: good restaurants, then bars and clubs. For when you’re past the student era.","La via è Calle de Ponzano: bei ristoranti, poi bar e club. Per chi ha finito l’era universitaria."],m:"Calle de Ponzano Madrid"},
+ {z:1,n:["Salamanca"],p:"285,261 337,255 380,229 402,179 402,43 341,35 337,64 314,160 299,199",c:[361,149],k:["cocktails","shop","date"],s:[["Shopping,","fancy spots,","HI-FI bars"],["Shopping,","locali fancy,","HI-FI bars"]],t:["The fancy barrio. Dress up a bit, do some shopping, then go for a coffee, an aperitivo or an after-dinner drink.","Il quartiere elegante. Vestiti un po’ bene, fai shopping, poi un caffè, un aperitivo o il dopocena."],m:"Barrio de Salamanca Madrid"},
+ {z:1,n:["Ópera","& Palacio Real"],p:"81,219 84,242 128,246 124,324 50,328 17,335 15,254 50,254",c:[70,289],k:["sights","park"],s:[["Sunset"],["Tramonto"]],t:["Palacio Real and the Cathedral first, then sunset with live music at Templo de Debod.","Prima Palacio Real e Cattedrale, poi il tramonto con musica dal vivo al Templo de Debod."],m:"Templo de Debod Madrid"},
+ {z:1,n:["Malasaña"],p:"101,106 190,114 205,168 201,230 173,210 143,182 121,182 108,169 89,179 82,150",c:[145,142],k:["party","beers","cocktails","shop"],s:[["Little bars,","cold beers"],["Baretti,","birrette"]],t:["Younger and more alternative. Coffee, clothes and concept stores around Fuencarral by day, quirky bars by night.","Più giovane e alternativa. Di giorno caffè, vestiti e concept store intorno a Fuencarral, di sera bar strani."],m:"Malasaña Madrid"},
+ {z:1,n:["Colón & Alonso","Martínez"],p:"190,114 228,76 251,66 337,64 314,160 299,199 269,187 256,165 240,154 205,168",c:[266,115],k:["market","shop"],s:[["Street market"],["Mercatino"]],t:["Salesas, right here, does a street festival and market.","Qui c’è Salesas, che organizza un festival con mercatino."],m:"Plaza de las Salesas Madrid"},
+ {z:1,n:["Chueca"],p:"205,168 240,154 256,165 269,187 299,199 285,261 259,267 201,230",c:[244,215],k:["party","cocktails","shop","date"],s:[["LGBT"],["LGBT"]],t:["The LGBTQ+ heart of Madrid, super lively at night, with clothes and shoe shops by day.","Il cuore LGBTQ+ di Madrid, vivacissimo la sera, con negozi di vestiti e scarpe di giorno."],m:"Chueca Madrid"},
+ {z:1,n:["Gran Vía","& Callao"],p:"89,179 108,169 121,182 143,182 173,210 201,230 259,267 173,249 128,246 84,242 81,219 68,207",c:[127,216],k:["sights","party","date"],s:[["Main street"],["Via principale"]],t:["Walk Gran Vía from Plaza de España to Callao, then come back after dark for the big clubs.","Percorri Gran Vía da Plaza de España a Callao, poi torna la sera per i club grandi."],m:"Gran Vía Madrid"},
+ {z:1,n:["Puerta","del Sol"],p:"128,246 173,249 259,267 219,291 205,305 179,346 134,359 124,324",c:[163,287],k:["sights","party","date"],s:[["Sightseeing"],["Turismo"]],t:["Plaza Mayor and Sol in one walk, churros included. Come back after dark for bingo.","Plaza Mayor e Sol in una passeggiata, churros compresi. Torna la sera per il bingo."],m:"Puerta del Sol Madrid"},
+ {z:1,n:["Cortes"],p:"285,261 259,267 219,291 205,305 242,310 278,327",c:[253,293],k:["cocktails","date"],s:[[],[]],t:["Right next to Huertas, so same move: cocktails and pre-drinks.","Attaccata a Huertas, quindi stesso piano: cocktail e pre-serata."],m:"Las Cortes Madrid"},
+ {z:1,n:["Huertas"],p:"278,327 242,310 205,305 179,346 134,359 173,376 224,379 239,397 293,426",c:[218,348],k:["cocktails","brunch","market","shop","date"],s:[["Cocktails, shops"],["Cocktail, negozietti"]],t:["The move for cocktails and pre-drinks. Also great for brunch the morning after, then clothes and gift shops.","La zona giusta per cocktail e pre-serata. Ottima anche per il brunch del giorno dopo, poi negozi di vestiti e regali."],m:"Barrio de las Letras Madrid"},
+ {z:1,n:["La Latina"],p:"17,335 50,328 124,324 134,359 129,390 98,395 72,405 32,417",c:[76,360],k:["beers","market","date"],s:[["Tapas"],["Tapas"]],t:["Beers, vermut and tapas on a terrace. Peak on Sundays, after El Rastro.","Birre, vermut e tapas in terrazza. Il massimo è la domenica, dopo El Rastro."],m:"La Latina Madrid"},
+ {n:["Lavapiés","& Rastro"],p:"32,417 72,405 98,395 129,390 134,359 173,376 224,379 239,397 219,433 237,444 263,464 184,494 70,506",c:[138,441],k:["brunch","beers","art","market"],s:[["Brunch, market","every Sunday"],["Brunch, mercatino","ogni domenica"]],t:["Brunch, then a walk to spot the graffiti, then a cheap vermut. On Sundays there’s El Rastro, the huge flea market.","Brunch, poi un giro a caccia di graffiti, poi un vermut economico. La domenica c’è El Rastro, il mercatino enorme."],m:"Lavapiés Madrid"},
+ {z:3,n:["Paseo","del","Prado"],p:"285,261 337,255 335,426 293,426 278,327",c:[307,324],k:["art"],s:[["Museums"],["Musei"]],t:["Prado for the classics, Thyssen for free on Saturday night.","Prado per i classici, Thyssen gratis il sabato sera."],m:"Paseo del Prado Madrid"},
+ {z:1,n:["Atocha"],p:"239,397 293,426 335,426 338,467 351,479 385,461 367,546 349,546 314,510 257,509 254,467 263,464 237,444 219,433",c:[299,476],k:["art"],s:[["Station"],["Stazione"]],t:["Reina Sofía for modern art, plus the train station.","Reina Sofía per l’arte moderna, e la stazione dei treni."],m:"Museo Reina Sofía Madrid"},
+ {z:1,n:["Retiro"],p:"337,255 380,229 389,302 402,387 389,452 385,461 351,479 338,467 335,426",c:[367,351],k:["park","sights"],s:[["Park","& boats"],["Parco","e barche"]],t:["Rent a boat on the Estanque Grande, then wander the park.","Noleggia una barca sull’Estanque Grande, poi gira per il parco."],m:"Parque de El Retiro Madrid"},
+ {z:1,n:["Casa de","Campo"],p:"-4,204 15,254 17,335 32,417 70,506 79,575 -4,575",c:[32,525],k:["park"],s:[["Park"],["Parco"]],t:["The big park on the west side of the city.","Il grande parco a ovest della città."],m:"Casa de Campo Madrid"}
+];
+const FOOD=[[
+ ["pan","Pan y tomate"],["churros","Churros con chocolate"],["tortilla","Tortilla"],["jamon","Jamón"],["manchego","Manchego"],["gambas","Gambas al ajillo"],["bravas","Patatas bravas"],["croquetas","Croquetas"],["calamares","Calamares fritos"],["huevos","Huevos rotos"],["pimientos","Pimientos asados"],["gazpacho","Gazpacho"],["carne",["All the meat","La carne, tutta"]],["queso","Tarta de queso"]
+],[
+ ["tinto","Tinto de verano"],["rioja",["Red: Rioja","Rosso: Rioja"]],["ribera",["Red: Ribera del Duero","Rosso: Ribera del Duero"]],["verdejo",["White: Verdejo","Bianco: Verdejo"]],["albarino",["White: Albariño","Bianco: Albariño"]]
+],[
+ ["bocadillo","Bocadillo de calamares"],["cocido","Cocido madrileño"],["callos","Callos a la madrileña"],["cerveza","Una caña de Mahou"]
+]];
+/* THYSSEN: exhibitions show up and disappear by date (f first day, e last day, main one first). SLOT is the first free entry time seen on the ticket site: d day, h hour, c when it was checked (day, or dayThour). */
+const SHOWS=[
+ {n:"El universo freudiano de Dalí",f:"2026-10-20",e:"2027-01-24"},
+ {n:"Kenny Scharf",f:"2026-09-29",e:"2027-01-17"},
+ {n:"Seba Calfuqueo. Cautín",f:"2026-10-06",e:"2027-01-17"},
+ {n:"Mauritshuis ♥ Thyssen-Bornemisza",f:"2026-10-09",e:"2027-01-10"},
+ {n:"Wagner y su huella en la pintura",f:"2027-02-16",e:"2027-05-23"},
+ {n:"Pussy Riot / Nadya Tolokonnikova",f:"2027-02-26",e:"2027-05-16"},
+ {n:"Josèfa Ntjam. Espíritus insumisos",f:"2027-03-02",e:"2027-05-30"}
+];
+const SLOT={d:"2026-12-29",h:"14:15",c:"2026-12-28"};
+/* THYSSEN END */
+/* n name, a area, t text, m Google Maps search, b booking link (adds the "Book ahead" flag) */
+const TODO=[
+ {n:["Walk the main squares","Il giro delle piazze"],a:"Centro",t:["Plaza Mayor, Puerta del Sol, Callao and Plaza de España in one go. Get a bocadillo de calamares from one of the bars next to Plaza Mayor. Then walk to Plaza de la Paja: there’s a small garden, the Jardín del Príncipe de Anglona, and it’s a lovely area to stroll around. From there, go to El Viajero for a drink, or finish the walk at the Royal Palace and the cathedral.","Plaza Mayor, Puerta del Sol, Callao e Plaza de España in un colpo solo. Prendi un bocadillo de calamares in uno dei bar accanto a Plaza Mayor. Poi vai verso Plaza de la Paja: c’è un piccolo giardino, il Jardín del Príncipe de Anglona, ed è una bella zona in cui camminare. Da lì vai verso El Viajero a bere qualcosa, oppure finisci il giro arrivando al Palacio Real e alla cattedrale."]},
+ {n:["Shopping streets","Le vie dello shopping"],a:"Centro / Salamanca",t:["Calle de Fuencarral, starting from Callao. Then Calle de Serrano, the fancy version: Loewe and all the expensive shops, plus the best version of shops like Zara, Nike, On and New Balance.","Calle de Fuencarral, partendo da Callao. Poi Calle de Serrano, la versione elegante: Loewe e tutti i negozi più costosi, ma anche la versione migliore di negozi come Zara, Nike, On e New Balance."]},
+ {n:["El Retiro and a boat ride","El Retiro e un giro in barca"],a:"Retiro",t:["Walk from the Estanque Grande to the Palacio de Cristal, closed for works until 2027 but worth a look from outside. Boats: on a weekday or at a quiet hour, just walk up and buy at the taquilla. Weekend, holiday or sunset: book on the Madrid Móvil app within 12 hours of your visit and skip the line.","Parti dall’Estanque Grande e arriva al Palacio de Cristal, chiuso per lavori fino al 2027: si guarda da fuori. Barche: in settimana o in orari tranquilli, vai e compra alla taquilla. Weekend, festivi o tramonto: prenota sull’app Madrid Móvil nelle 12 ore prima, così salti la fila."],m:"Estanque Grande de El Retiro Madrid"},
+ {n:["Biscuits from the nuns","I biscotti delle monache"],a:"Recoletos",t:["Go to the door of the San Pascual monastery and buy the biscuits the nuns make.","Vai alla porta del monastero di San Pascual e compra i biscotti fatti dalle monache."],m:"Monasterio de la Inmaculada y San Pascual Clarisas, Paseo de Recoletos 11, Madrid"}
+];
+/* markets to eat in: name, barrio, Google place id. */
+const EATMK=[{l:[
+ ["Mercado de Antón Martín","Huertas / Lavapiés","ChIJ4WazPSomQg0R1N0AA7ske7w"],
+ ["Mercado de San Antón","Chueca","ChIJ0RbRyv0pQg0RS9u2jqDIbOE"],
+ ["Mercado de San Fernando","Lavapiés","ChIJu_erQjImQg0RSGdXtET1-HU"],
+ ["Mercado de San Miguel","Centro","ChIJLW4ZIXkoQg0R6JDRTdPmLxY",["The most touristy, the least authentic","Il più turistico, ma il meno autentico"]]]}];
+const NIGHT=[
+ {b:"https://www.entradasinaem.es/es/recinto/QC",n:["A night at the theatre: Teatro de la Zarzuela","Una notte a teatro: Teatro de la Zarzuela"],a:"Cortes",t:["Zarzuela is Spanish musical theatre, part sung and part spoken. They also do recitals and dance.","La zarzuela è il teatro musicale spagnolo, un po’ cantato e un po’ recitato. Fanno anche concerti e danza."],m:"Teatro de la Zarzuela Madrid"},
+ {b:"https://auditorionacional.inaem.gob.es/es/programacion",n:["Live music: Auditorio Nacional","Un concerto: Auditorio Nacional"],a:"Chamartín",t:["Madrid’s big concert hall. Mostly classical, but also jazz, flamenco and film music played by an orchestra.","La grande sala da concerti di Madrid. Soprattutto classica, ma anche jazz, flamenco e colonne sonore suonate dall’orchestra."],m:"Auditorio Nacional de Música Madrid"},
+ {n:["Bingo","Bingo"],a:"Sol",t:["If you want to chat with some Spanish grandmas and do something random but fun.","Se vuoi chiacchierare con qualche nonna spagnola e fare un’attività random ma divertente."],m:"https://www.google.com/maps/place/bingo+enracha+universal/@40.4161491,-3.7027289,17z/data=!4m6!3m5!1s0xd42287e28a1356f:0xa0a2432b5febad1c!8m2!3d40.4161491!4d-3.7027289!16s%2Fg%2F11xd7sqmb"}
+];
+/* d weekday (0 Sunday), w which ones in the month, empty for every week */
+const MARKETS=[
+ {n:"El Rastro",a:"Lavapiés & Rastro",d:0,w:[],t:["Huge Sunday flea market, until 3pm. Starts at La Latina metro.","Mercatino delle pulci enorme, ogni domenica fino alle 15. Parte dalla metro La Latina."],m:"El Rastro Madrid"},
+ {n:"Mercado de las Ranas",a:"Calle Huertas",d:6,w:[1,3],t:["First and third Saturday of the month, 12–19.","Primo e terzo sabato del mese, 12–19."],m:"Calle de las Huertas Madrid"},
+ {n:"Mercado de Motores",a:"Museo del Ferrocarril, Delicias",d:6,w:[2],t:["Second weekend of the month, 11–21.","Secondo weekend del mese, 11–21."],m:"Museo del Ferrocarril Madrid"},
+ {n:"Mercado de Casa de Campo",a:"Casa de Campo",d:6,w:[1],t:["First Saturday of the month.","Primo sabato del mese."],m:"Casa de Campo Madrid"},
+ {n:["Salesas street market","Mercatino di Salesas"],a:"Salesas",t:["Street festival and little market. Keep an eye out for the dates.","Festival e mercatino di quartiere. Tieni d’occhio le date."],m:"Salesas Madrid"}
+];
+const OUT=[
+ {n:["Templo de Debod","Templo de Debod"],a:"Plaza de España",t:["The sunset spot. Get there an hour before for live music, guitar and dancing. Hits different.","Il posto per il tramonto. Vai un’ora prima: musica dal vivo, chitarra e gente che balla."],m:"Templo de Debod Madrid"},
+ {n:["Hotel Riu rooftop","Rooftop dell’Hotel Riu"],a:"Plaza de España",t:["Enter from the back, pay and go up to the top floor. Fancy bar, glass balcony for the pics, great view over Madrid.","Entra dal retro, paga e sali all’ultimo piano. Bar elegante, balcone di vetro per le foto e gran vista su Madrid."],m:"Hotel Riu Plaza España Madrid"},
+ {n:["Sunset drinks: Azotea Cibeles","Aperitivo al tramonto: Azotea Cibeles"],a:"Cibeles",t:["The bar on the top floor of the Palacio de Cibeles, with a beautiful view. No booking needed: you pay €10 to go up and it counts towards your drink. Only want the view? <a href=\"https://www.centrocentro.org/en/node/1452\">Book the lookout</a>","Il bar all’ultimo piano del Palacio de Cibeles, con una vista molto bella. Non serve prenotare: paghi 10 € per salire e valgono per la bevuta. Vuoi solo la vista? <a href=\"https://www.centrocentro.org/en/node/1452\">Prenota il mirador</a>"],m:"https://www.google.com/maps/search/?api=1&query=Azotea%20Cibeles%20Madrid&query_place_id=ChIJ5bJ2s4QoQg0RXpYtjKH6Rj8"},
+ {n:["The best rooftops","I rooftop più belli"],a:"Centro",t:["For a drink with a view: Azotea del Círculo, Casa Suecia, Le Tavernier and the Gourmet Experience on Gran Vía. They’re all marked on my rooftops map.","Per un drink con vista: Azotea del Círculo, Casa Suecia, Le Tavernier e il Gourmet Experience di Gran Vía. Li trovi tutti segnati nella mia mappa dei rooftop."],m:"https://maps.app.goo.gl/iakUEGSyyNFPbPp86"}];
+const INS=[
+ {b:"https://entradas.museoreinasofia.es/es/143-web-individual/470-entrada-general",n:["Museo Reina Sofía","Museo Reina Sofía"],a:"Atocha",t:["Picasso’s Guernica, plus modern and sometimes weird art, in a good way.","Il Guernica di Picasso, più arte moderna, a volte strana, nel senso buono."],m:"Museo Reina Sofía Madrid"},
+ {b:"https://entradas.museodelprado.es/",n:["Museo del Prado","Museo del Prado"],a:"Paseo del Prado",t:["The Spanish Louvre. Classical art: Goya and Velázquez.","Il Louvre spagnolo. Arte classica: Goya e Velázquez."],m:"Museo del Prado Madrid"},
+ {b:"https://entradas.museothyssen.org/es",n:["Museo Thyssen","Museo Thyssen"],a:"Paseo del Prado",t:["Impressionism. Free on Saturday night: culture, then cocktails.","Impressionismo. Gratis il sabato sera: prima cultura, poi cocktail."],m:"Museo Thyssen Madrid"},
+ {b:"https://tickets.patrimonionacional.es/en/tickets/palacio-real-de-madrid",n:["Palacio Real and the Cathedral","Palacio Real e Cattedrale"],a:"Ópera",t:["Next to each other, and worth it even just from outside. Book to see the palace inside.","Uno accanto all’altra, meritano anche solo da fuori. Prenota per vedere il palazzo dentro."],m:"Palacio Real de Madrid"}
+];
+
+const $=i=>document.getElementById(i);
+const L=x=>Array.isArray(x)?`<span lang="en">${x[0]}</span><span lang="it">${x[1]}</span>`:x;
+const map=m=>m?`<a href="${m.startsWith("https:")?m:"https://www.google.com/maps/search/?api=1&amp;query="+encodeURIComponent(m)}">${L(["Open in Maps","Apri in Maps"])}</a>`:"";
+const row=(o,x="")=>`<li><h4>${L(o.n)}</h4>${o.a?`<em>${o.a}</em>`:""}${o.b?`<span class="flag">${L(["Book ahead","Prenota prima"])}</span>`:""}${x}<p>${L(o.t)}</p><div class="go">${o.b?`<a href="${o.b}">${L(["Book","Prenota"])}</a>`:""}${map(o.m)}</div></li>`;
+const thyssen=()=>{const now=new Date(),at=(d,h)=>new Date(d+"T"+h),on=SHOWS.filter(x=>at(x.f,"00:00")<=now&&now<=at(x.e,"23:59")),soon=SHOWS.filter(x=>at(x.f,"00:00")>now).sort((a,b)=>a.f<b.f?-1:1)[0];
+ const f=(d,l,w)=>at(d,"12:00").toLocaleDateString(l,{day:"numeric",month:"short",...(w?{weekday:"short"}:{})}),two=g=>L([g("en-GB",0),g("it-IT",1)]);
+ if(!on.length&&!soon)return"";const a=on[0]||soon,more=on.slice(1),free=SLOT.d&&at(SLOT.d,SLOT.h)>now;
+ return `<li><h4>${two((l,i)=>i?"La mostra temporanea al Thyssen":"The temporary exhibition at the Thyssen")}</h4><em>Paseo del Prado</em><span class="flag">${L(["Book ahead","Prenota prima"])}</span><p><b>${a.n}</b>, ${two((l,i)=>on.length?(i?"fino al ":"until ")+f(a.e,l):(i?"dal ":"from ")+f(a.f,l))}.${more.length?" "+two((l,i)=>i?"Ci sono anche ":"Also on: ")+more.map(x=>x.n).join(", ")+".":""}</p><p>${free?two((l,i)=>(i?"Primo orario libero: ":"First free slot: ")+`<b>${f(SLOT.d,l,1)}, ${SLOT.h}</b> `+(i?"(visto il ":"(checked ")+f(SLOT.c.slice(0,10),l)+(SLOT.c[11]?", "+SLOT.c.slice(11):"")+")."):L(["Pick a time slot when you book.","Scegli l’orario quando prenoti."])}</p><div class="go"><a href="https://entradas.museothyssen.org/es/232-visita-libre/14259-entrada-unica">${L(["Book","Prenota"])}</a>${map("Museo Thyssen Madrid")}</div></li>`};
+
+const GO=[["maps","Maps","Mappe","M12 21c-5-6-7-8-7-12a7 7 0 0 1 14 0c0 4-2 6-7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"],["barrios","Barrios","Barrios","M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"],["do","To do / visit","Da fare / visitare","M4 12l5 5L20 6"],["eat","Eat","Cibo","M7 3v18M4 3v4a3 3 0 0 0 6 0V3M17 21V3c-4 2-4 8-4 10h4"],["wall","Wall","Muro","M4 20l1-5L16 4l4 4L9 19z"]];
+document.querySelectorAll(".jump").forEach(n=>n.innerHTML=GO.map(([h,e,i,d])=>`<a href="#${h}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><span>${L([e,i])}</span></a>`).join(""));
+const bar=$("bar"),where=()=>{const on=!$("top").hidden&&$("top").offsetParent!==null&&$("top").getBoundingClientRect().bottom<60;if(bar.classList.toggle("on",on)===bar.inert)bar.inert=!on;let c="";GO.forEach(([h])=>{const t=$(h);if(t&&t.offsetParent!==null&&t.getBoundingClientRect().top<innerHeight*.4)c=h});
+ bar.querySelectorAll("a").forEach(a=>{const me=on&&a.hash==="#"+c;if(me===a.hasAttribute("aria-current"))return;a.toggleAttribute("aria-current",me);if(me)bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2})})};
+addEventListener("scroll",where,{passive:true});addEventListener("resize",where);
+$("lists").innerHTML=LISTS.map(l=>`<li><a href="${l.u}" style="--c:${l.c}"><svg viewBox="0 0 40 40" width="52" height="52" fill="none" stroke="#2b0f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${l.i}"/></svg><div><b>${L(l.n)}</b><p>${L(l.t)}</p><u>${L(["Open the list","Apri la lista"])}</u></div></a></li>`).join("");
+$("todo").innerHTML=TODO.map(o=>row(o)).join("");
+$("eatmk").innerHTML=EATMK.map(g=>`<div class="pins">${g.l.map(([n,a,i,x])=>`<a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(n+" Madrid")}&amp;query_place_id=${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-5-6-7-8-7-12a7 7 0 0 1 14 0c0 4-2 6-7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><span>${n}<small>${a}${x?`<br>${L(x)}`:""}</small></span></a>`).join("")}</div>`).join("");
+$("night").innerHTML=NIGHT.map(o=>row(o)).join("");
+$("out").innerHTML=OUT.map(o=>row(o)).join("");
+$("ins").innerHTML=thyssen()+INS.map(o=>row(o)).join("");
+
+const lines=(h,l)=>{const a=[...h.n.map(x=>[x,1]),...h.s[l].map(x=>[x,0])];return `<g lang="${["en","it"][l]}">`+a.map(([x,b],i)=>`<text${b?' class="nm"':""} x="${h.c[0]}" y="${h.c[1]+(i-(a.length-1)/2)*(h.z?16.5:19)+5+(b?-2:2)}">${x.replace("&","&amp;")}</text>`).join("")+"</g>"};
+$("hood").innerHTML=`<path class="bg" d="M-5-5h410v590H-5z"/>`+HOODS.map((h,i)=>`<g role="button" tabindex="0" class="${["","sm","sm xs","sm mu"][h.z||0]}" data-h="${i}" aria-label="${h.n.join(" ").replace("&","&amp;")}"><polygon points="${h.p}" fill="${MC[h.k[0]]}"/>${lines(h,0)}${lines(h,1)}</g>`).join("")+`<g id="home" transform="translate(256 320)" pointer-events="none"><title>Lore’s home</title><circle r="14" fill="#fff" stroke="#2b0f35" stroke-width="2"/><path d="M-9 1L0-8 9 1M-6-1V8H6V-1" fill="#fff" stroke="#2b0f35" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 5.500C-5 2-3-2 0 .5 3-2 5 2 0 5.500z" fill="#ff4f3a"/></g><g id="me" pointer-events="none" hidden><circle class="pulse" r="9" fill="#1f6fff"/><circle r="8" fill="#1f6fff" stroke="#fff" stroke-width="3"/></g>`;
+$("moods").innerHTML=`<button data-m="">${L(["All","Tutto"])}</button>`+Object.keys(MOODS).map(k=>`<button data-m="${k}">${L(MOODS[k])}</button>`).join("");
+let mood="",hood=-1;
+const draw=()=>{const h=HOODS[hood];
+ document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mood));
+ document.querySelectorAll("[data-h]").forEach((g,i)=>{g.setAttribute("aria-pressed",i===hood);g.classList.toggle("off",!!mood&&!HOODS[i].k.includes(mood))});
+ $("card").hidden=!h;if(!h)return;
+ $("card").style.setProperty("--c",MC[h.k[0]]);
+ $("card").innerHTML=`<h3>${h.n.join(" ")}</h3>${h.s[0].length?`<b>${L(h.s.map(x=>x.join(" ")))}</b>`:""}<p>${L(h.t)}</p><ul>${h.k.map(k=>`<li>${L(MOODS[k])}</li>`).join("")}</ul>${map(h.m)}`};
+$("moods").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;mood=b.dataset.m;if(!mood||hood>=0&&!HOODS[hood].k.includes(mood))hood=-1;draw()};
+/* Where am I: GPS to the drawing. Runs only in the browser, the position is never sent or saved. */
+const gpsBend=(v,a,b)=>{let i=1;while(i<a.length-1&&v>a[i])i++;return b[i-1]+(v-a[i-1])*(b[i]-b[i-1])/(a[i]-a[i-1])};
+const gpsSpot=(la,lo)=>[gpsBend(11150.5*(lo+3.7)-275.7*(la-40.42)+242.6,[0,66,322,373,518],[0,50,285,337,402]),gpsBend(-234.9*(lo+3.7)-14832.8*(la-40.42)+234.2,[-185,40,150,450,500,670],[4,63,160,488,534,570])];
+const gpsAway=(la,lo)=>{const r=Math.PI/180,h=Math.sin((la-40.4169)*r/2)**2+Math.cos(la*r)*Math.cos(40.4169*r)*Math.sin((lo+3.7035)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const gpsSay=(e,i)=>$("wmsg").innerHTML=L([e,i]);
+const gpsHere=(la,lo)=>{const km=gpsAway(la,lo),[x,y]=gpsSpot(la,lo),me=$("me"),out=x<0||x>400||y<0||y>575;
+ if(km>12){me.setAttribute("hidden","");gpsSay(`You’re about ${Math.round(km).toLocaleString("en-GB")} km from Puerta del Sol. Time to book a flight.`,`Sei a circa ${Math.round(km).toLocaleString("it-IT")} km da Puerta del Sol. È ora di prenotare un volo.`);return}
+ me.setAttribute("transform",`translate(${Math.min(386,Math.max(14,x)).toFixed(1)} ${Math.min(561,Math.max(14,y)).toFixed(1)})`);me.removeAttribute("hidden");
+ if(out){gpsSay("You’re just off my map, so the dot sits on the closest edge.","Sei appena fuori dalla mia mappa, quindi il puntino è sul bordo più vicino.");return}
+ const i=[...document.querySelectorAll("#hood [data-h] polygon")].findIndex(p=>p.isPointInFill(new DOMPoint(x,y)));
+ if(i<0){gpsSay("Here you are.","Eccoti.");return}
+ hood=i;mood="";draw();const n=HOODS[i].n.join(" ");gpsSay(`You’re around ${n}.`,`Sei in zona ${n}.`)};
+/* The browser shows its own Allow / Don't allow window on this tap. Inside the Claude preview (a frame) location is always blocked, so say that instead. */
+$("where").onclick=()=>{const no=e=>self!==top?gpsSay("This is the preview, where location is switched off. It will work on the real site. For now, tap your neighbourhood.","Questa è l’anteprima, dove la posizione è disattivata. Funzionerà sul sito vero. Intanto tocca il tuo quartiere."):
+  e&&e.code===1?gpsSay("Location is blocked. Tap the icon next to the site’s address, set Location to Allow, then try again.","La posizione è bloccata. Tocca l’icona accanto all’indirizzo del sito, metti Posizione su Consenti e riprova."):
+  gpsSay("I couldn’t find you. Check that location is on in your phone’s settings and try again.","Non riesco a trovarti. Controlla che la posizione sia attiva nelle impostazioni del telefono e riprova.");
+ if(!navigator.geolocation)return no();gpsSay("Tap Allow if your phone asks…","Se il telefono te lo chiede, tocca Consenti…");
+ navigator.geolocation.getCurrentPosition(p=>gpsHere(p.coords.latitude,p.coords.longitude),no,{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
+const pick=e=>{const g=e.target.closest("[data-h]");if(!g)return;hood=hood===+g.dataset.h?-1:+g.dataset.h;if(mood&&hood>=0&&!HOODS[hood].k.includes(mood))mood="";draw()};
+$("hood").onclick=pick;$("hood").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}};
+draw();
+
+const next=k=>{const d=new Date();d.setHours(12,0,0,0);for(let i=0;i<70;i++){if(d.getDay()===k.d&&(!k.w.length||k.w.includes(Math.ceil(d.getDate()/7))))return d;d.setDate(d.getDate()+1)}};
+const day=(d,l)=>d.toLocaleDateString(l,{weekday:"short",day:"numeric",month:"short"});
+$("markets").innerHTML=MARKETS.map(k=>{const d=k.w&&next(k);return row(k,d?`<span class="date">${L(["Next: "+day(d,"en-GB"),"Prossimo: "+day(d,"it-IT")])}</span>`:"")}).join("");
+
+const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let ate=[];try{ate=JSON.parse(get("lore-ate","[]"))}catch{}
+if(!Array.isArray(ate))ate=[];
+const all=FOOD.flat().map(f=>f[0]);ate=ate.filter(x=>all.includes(x));
+FOOD.forEach((g,i)=>$("f"+i).innerHTML=g.map(([k,n,t])=>`<button data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.5 3.5L17 9"/></svg><span>${L(n)}${t?`<small>${L(t)}</small>`:""}</span></button>`).join(""));
+const show=()=>{document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",ate.includes(b.dataset.k)));const n=ate.length,m=all.length;$("fill").style.width=n/m*100+"%";$("count").innerHTML=n===m?L([`${m}/${m}. Certified madrileño.`,`${m}/${m}. Madrileño ad honorem.`]):L([`${n} of ${m} tried`,`${n} su ${m} provati`]);$("nudge").innerHTML=n>2&&!get("lore-signed","")?`${L(["You’ve clearly been here.","Si vede che Madrid la conosci."])} <a href="#wall">${L(["Sign the wall","Firma il muro"])}</a>`:""};
+$("eat").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;ate=ate.includes(k)?ate.filter(x=>x!==k):[...ate,k];put("lore-ate",JSON.stringify(ate));show()});
+show();
+
+const lang=l=>{document.documentElement.lang=l;document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l))};
+const h=location.hash.slice(1),sv=get("lore-lang","");
+lang(["en","it"].includes(h)?h:["en","it"].includes(sv)?sv:"en");
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lang(b.dataset.l);put("lore-lang",b.dataset.l)});
+/* ---------- THE WALL ----------
+   On Firebase Hosting (thelorelist.web.app) signatures are shared through Firestore, collection "wall".
+   Anywhere else there is no database, so they stay on this device and the page says so. */
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const EMO=["🍷","💃","☀️","🥘","🎤","⛷️","🍺","❤️"],INK=["#2b0f35","#ff4f3a","#ffc04d","#2fa58f","#4a7dff","#ff7fa8"];
+const QUICK=[["Best trip ever","Viaggio top"],["Ate everything","Ho mangiato tutto"],["Still hungover","Ancora in hangover"],["Moving here","Mi trasferisco qui"],["","Bella ma non ci vivrei"]]; /* no English text = shown in Italian only */
+/* drawing = list of strokes [ink, width, x, y, dx, dy, dx, dy, ...] on a 200 x 200 sheet; a sticker on it is [-1, emoji, x, y] */
+/* a photo is a small square JPEG written as text; anything else is ignored, so nobody can sneak in a link or code */
+const okPic=t=>typeof t==="string"&&t.length<90000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(t)?t:"";
+const drawSvg=(a,ph="")=>`<svg viewBox="0 0 200 200" role="img" aria-label="${ph?"Photo and drawing":"Drawing"}">${ph===null?"":ph?`<image href="${ph}" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`:'<path d="M0 0h200v200H0z" fill="#fff"/>'}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${(Array.isArray(a)?a:[]).slice(0,300).map(q=>{if(!Array.isArray(q))return"";const v=q.map(n=>Math.trunc(+n||0));if(v[0]===-1)return EMO[v[1]]?`<text x="${v[2]||0}" y="${v[3]||0}" font-size="46" fill="#000" text-anchor="middle" dominant-baseline="central">${EMO[v[1]]}</text>`:"";return`<path d="M${v[2]||0} ${v[3]||0}l${v.length>5?v.slice(4,v.length-v.length%2).join(" "):"0 0"}" stroke="${INK[Math.abs(v[0]||0)%INK.length]}" stroke-width="${Math.min(24,Math.max(2,v[1]||5))}"/>`}).join("")}</g></svg>`;
+const parse=t=>{try{return JSON.parse(t)}catch{return[]}};
+const sticker=(o,i,cl="")=>{let d=parse(o.d);if(!Array.isArray(d))d=[];if(EMO[o.e])d=[...d,[-1,o.e,170,30]];return`<div class="stk ${cl}" style="--r:${((i*37)%9-4)*.7}deg">${drawSvg(d,okPic(o.p))}<b>${esc(o.n)}</b>${o.m?`<p>${esc(o.m)}</p>`:""}</div>`};
+
+let fire=null,wall=[],lim=24,mine=get("lore-signed","");
+const base=()=>`https://firestore.googleapis.com/v1/projects/${fire.projectId}/databases/(default)/documents`;
+const req=(p,b)=>fetch(base()+p+"?key="+encodeURIComponent(fire.apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+const load=async()=>{
+ if(!fire){const a=parse(get("lore-wall","[]"));wall=(Array.isArray(a)?a:[]).filter(o=>o.k==="draw");return}
+ const r=await req(":runQuery",{structuredQuery:{from:[{collectionId:"wall"}],orderBy:[{field:{fieldPath:"at"},direction:"DESCENDING"}],limit:lim+1}});
+ wall=r.filter(x=>x.document).map(({document:{name,fields:f}})=>({id:name.split("/").pop(),n:f.n?.stringValue,m:f.m?.stringValue,k:f.k?.stringValue,d:f.d?.stringValue,e:+(f.e?.integerValue??-1),p:f.p?.stringValue}))};
+const save=async o=>{
+ if(!fire){let a=[o,...wall].slice(0,80);for(;;)try{localStorage.setItem("lore-wall",JSON.stringify(a));break}catch(x){if(a.length<2)throw x;a=a.slice(0,-1)}wall=a;return}
+ await req(":commit",{writes:[{update:{name:base().split("/v1/")[1]+"/wall/"+o.id,fields:{n:{stringValue:o.n},m:{stringValue:o.m},k:{stringValue:o.k},d:{stringValue:o.d},e:{integerValue:String(o.e)},...(o.p?{p:{stringValue:o.p}}:{})}},updateTransforms:[{fieldPath:"at",setToServerValue:"REQUEST_TIME"}],currentDocument:{exists:false}}]});wall=[o,...wall]};
+const showWall=()=>{
+ const n=Math.min(wall.length,lim),none=`<div class="stk no">${L(["Your sticker here","Qui il tuo sticker"])}</div>`;
+ $("board").innerHTML=wall.slice(0,lim).map((o,i)=>sticker(o,i,o.id===mine?"new":"")).join("")||none.repeat(3);
+ $("strip").innerHTML=wall.slice(0,5).map((o,i)=>sticker(o,i)).join("")+(wall.length<5?none:"");
+ $("more").hidden=!(fire&&wall.length>lim);
+ $("total").innerHTML=n?L(["They made it","Ce l’hanno fatta"]):L(["Nobody yet. Be the first","Ancora nessuno. Inizia tu"]);
+ $("mode").innerHTML=fire?"":L(["Preview: stickers stay on this device until the site is online.","Anteprima: gli sticker restano su questo dispositivo finché il sito non è online."]);
+ $("fabt").innerHTML=mine?L(["See the wall","Vedi il muro"]):L(["Sign the wall","Firma il muro"])};
+
+let dr=parse(get("lore-draft","{}"));if(!dr||typeof dr!=="object")dr={};
+let str=Array.isArray(dr.s)?dr.s:[],ink=0,wid=6,pic=okPic(dr.p);
+$("nm").value=dr.n||"";$("tx").value=dr.m||"";
+const keep=()=>put("lore-draft",JSON.stringify({s:str,n:$("nm").value,m:$("tx").value,p:pic}));
+const pad=()=>{$("pad").innerHTML=drawSvg(str,null)+(str.length||pic?"":`<span id="hint">${L(["Draw here with your finger","Disegna qui con il dito"])}</span>`)};
+const photo=()=>{$("pad").style.backgroundImage=pic?`url("${pic}")`:"";
+ $("photo").innerHTML=`<button data-add><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span>${pic?L(["Change photo","Cambia foto"]):L(["Add a photo","Aggiungi una foto"])}</span></button>`+(pic?`<button data-del>${L(["Remove photo","Togli foto"])}</button>`:"")};
+/* square crop from the middle, redrawn small: it loads fast and loses the hidden data (place, date, phone) */
+const shrink=async f=>{const u=URL.createObjectURL(f);try{const m=new Image;m.src=u;await m.decode();const w=m.naturalWidth,q=m.naturalHeight,z=Math.min(w,q),c=document.createElement("canvas");
+  for(const[k,j]of[[480,.72],[480,.55],[360,.55],[280,.5]]){c.width=c.height=k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,k,k);x.drawImage(m,(w-z)/2,(q-z)/2,z,z,0,0,k,k);const t=c.toDataURL("image/jpeg",j);if(t.length<62000)return okPic(t)}return""}finally{URL.revokeObjectURL(u)}};
+$("photo").onclick=e=>{const b=e.target.closest("button");if(!b)return;if("add"in b.dataset)$("file").click();else{pic="";tools()}};
+$("file").onchange=async()=>{const f=$("file").files[0];$("file").value="";if(!f)return;let t="";try{t=await shrink(f)}catch{}
+ if(!t){say(["I can’t open this photo. Try another one, or a screenshot of it.","Non riesco ad aprire questa foto. Provane un’altra, o un suo screenshot."]);return}pic=t;$("msg").innerHTML="";tools()};
+const tools=()=>{photo();
+ $("tools").innerHTML=INK.map((c,i)=>`<button class="sw" data-c="${i}" style="--c:${c}" aria-label="Colour ${i+1}" aria-pressed="${i===ink}"></button>`).join("")+`<button data-w>${wid>9?L(["Thin","Fine"]):L(["Thick","Spesso"])}</button><button data-u>${L(["Undo","Annulla"])}</button><button data-x>${L(["Clear","Cancella"])}</button>`;
+ $("emo").innerHTML=EMO.map((x,i)=>`<button class="em" data-e="${i}">${x}</button>`).join("");pad();keep()};
+$("tools").onclick=e=>{const b=e.target.closest("button"),d=b?.dataset;if(!d)return;
+ if(d.c)ink=+d.c;if("w"in d)wid=wid>9?6:15;if("u"in d)str=str.slice(0,-1);if("x"in d)str=[];tools()};
+const full=()=>{const f=JSON.stringify(str).length>8500;if(f)say(["The sheet is full, stick it up!","Foglio pieno, attaccalo!"]);return f};
+/* each new sticker lands on a different spot, so they never hide each other */
+const SPOT=[[100,100],[52,52],[148,52],[52,148],[148,148],[100,40],[100,160],[40,100],[160,100]];
+$("emo").onclick=e=>{const b=e.target.closest("[data-e]");if(!b||full())return;const s=str.filter(q=>q[0]===-1),[x,y]=SPOT.find(([x,y])=>!s.some(q=>Math.hypot(q[2]-x,q[3]-y)<24))||SPOT[s.length%9];str=[...str,[-1,+b.dataset.e,x,y]];pad();keep()};
+$("quick").innerHTML=QUICK.map((q,i)=>`<button data-q="${i}"${q[0]?"":' lang="it"'}>${q[0]?L(q):q[1]}</button>`).join("");
+$("quick").onclick=e=>{const b=e.target.closest("[data-q]");if(b){$("tx").value=QUICK[b.dataset.q][document.documentElement.lang==="it"?1:0];keep()}};
+$("nm").oninput=$("tx").oninput=keep;
+let cur=null,lx=0,ly=0;
+const at=e=>{const r=$("pad").getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*200),Math.round((e.clientY-r.top)/r.height*200)]};
+let mv=null;const inside=v=>Math.min(190,Math.max(10,v));
+$("pad").addEventListener("pointerdown",e=>{e.preventDefault();[lx,ly]=at(e);mv=str.findLast(q=>q[0]===-1&&Math.hypot(q[2]-lx,q[3]-ly)<24)||null;
+ if(!mv){if(full())return;cur=[ink,wid,lx,ly];str=[...str,cur]}try{$("pad").setPointerCapture(e.pointerId)}catch{}pad()});
+$("pad").addEventListener("pointermove",e=>{if(!cur&&!mv)return;const[x,y]=at(e);if(mv){mv[2]=inside(mv[2]+x-lx);mv[3]=inside(mv[3]+y-ly);lx=x;ly=y;pad();return}if(Math.hypot(x-lx,y-ly)<2||cur.length>1200)return;cur.push(x-lx,y-ly);lx=x;ly=y;pad()});
+for(const x of["pointerup","pointercancel"])$("pad").addEventListener(x,()=>{if(cur||mv){cur=mv=null;keep()}});
+const say=t=>$("msg").innerHTML=L(t);
+$("send").onclick=async()=>{const n=$("nm").value.trim();
+ if(!n){say(["Just a name or nickname and you’re done.","Manca solo un nome o soprannome."]);$("nm").focus();return}
+ if(!str.length&&!pic){say(["Draw something, or add a sticker or a photo first.","Prima disegna qualcosa, o aggiungi uno sticker o una foto."]);return}
+ $("send").disabled=true;say(["Sticking…","Attacco…"]);
+ const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),n:n.slice(0,24),m:$("tx").value.trim().slice(0,80),k:"draw",d:JSON.stringify(str),e:-1,...(pic?{p:pic}:{})};
+ try{await save(o);mine=o.id;put("lore-signed",mine);str=[];pic="";$("tx").value="";tools();showWall();say(["You’re on the wall. Legend.","Sei sul muro. Leggenda."]);$("total").scrollIntoView({block:"start"})}
+ catch{say(["That didn’t stick. Your sticker is safe, try again in a moment.","Non si è attaccato. Lo sticker è salvo, riprova tra un attimo."])}
+ $("send").disabled=false};
+$("more").onclick=async()=>{lim+=24;try{await load()}catch{}showWall()};
+
+/* how people run into the wall: section, floating button, food nudge, one reminder on a later visit */
+const route=()=>{const w=location.hash==="#wall";document.body.classList.toggle("w",w);if(w){$("sheet").hidden=true;scrollTo(0,0)}else{const t=location.hash.length>1&&$(location.hash.slice(1));if(t)t.scrollIntoView()}};
+addEventListener("hashchange",route);
+let seen=false;const fab=()=>$("fab").classList.toggle("hide",seen||!$("sheet").hidden);
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;fab()});io.observe($("sign"));addEventListener("scroll",fab,{passive:true});
+const first=+get("lore-first",0);if(!first)put("lore-first",Date.now());
+if(first&&Date.now()-first>2*864e5&&!mine&&!get("lore-later",""))setTimeout(()=>{if(!document.body.classList.contains("w")){$("sheet").hidden=false;fab()}},4000);
+$("later").onclick=()=>{$("sheet").hidden=true;put("lore-later","1");fab()};
+tools();showWall();route();
+(async()=>{try{const r=await fetch("/__/firebase/init.json");const c=r.ok&&await r.json();if(c&&c.projectId&&c.apiKey)fire=c}catch{}try{await load()}catch{$("mode").innerHTML=L(["The wall isn’t loading right now. Try again in a bit.","Il muro non si carica. Riprova tra poco."]);return}showWall()})();
+
+
+}
+</script>
+</body>
+</html>
