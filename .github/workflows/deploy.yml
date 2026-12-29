@@ -1,0 +1,24 @@
+# Every change to the site on the main branch goes online by itself.
+name: Put the site online
+on:
+  push:
+    branches: [main]
+    paths: ["public/**", "firebase.json", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/465514255521/locations/global/workloadIdentityPools/github/providers/thelorelist
+          service_account: github-deploy@thelorelist.iam.gserviceaccount.com
+      - run: npx --yes firebase-tools@15 deploy --only hosting --project thelorelist --non-interactive
