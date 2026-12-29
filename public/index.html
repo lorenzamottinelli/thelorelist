@@ -499,6 +499,7 @@ if(location.hostname==="thelorelist.web.app"){
  const MAPS={"https://maps.app.goo.gl/h627CRcUfiHru5Nv9":"Sights","https://maps.app.goo.gl/iakUEGSyyNFPbPp86":"Rooftops"};
  LISTS.forEach(l=>{MAPS[l.u]=l.n[0]+(l.f?": full list":"");if(l.f)MAPS[l.f]=l.n[0]+": Lore’s Favorites";if(l.g)MAPS[l.g]=l.n[0]+": free tapas"});
  for(const ev of["click","auxclick"])document.addEventListener(ev,e=>{const t=MAPS[e.target.closest?.("a")?.getAttribute("href")];if(t&&e.button<2)window.goatcounter?.count?.({path:"map-"+t.toLowerCase().replace(/[^a-z]+/g,"-"),title:t,event:true})},true);
+ window.goatcounter={path:"/"}; /* one line for the page, whatever the link carries */
  const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://thelorelist.goatcounter.com/count";document.head.append(g)}
 $("lists").innerHTML=LISTS.map(l=>{const top=`<svg viewBox="0 0 40 40" width="52" height="52" fill="none" stroke="#2b0f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${l.i}"/></svg><div><b>${L(l.n)}</b><p>${L(l.t)}</p>`;
  // f = link to the smaller "Lore's Favorites" list
