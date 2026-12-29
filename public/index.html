@@ -157,8 +157,10 @@ html[lang=en] :is([lang=it],[lang=es]),html[lang=it] :is([lang=en],[lang=es]),ht
 <style>
 #maps{background:var(--plum);color:var(--cream)}
 .lists{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
-.lists a{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;text-decoration:none;color:#2b0f35;background:var(--c);border-radius:22px;padding:22px 20px;height:100%;transition:transform .15s}
-.lists a:hover{transform:translateY(-3px)}
+.lists .cd{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;text-decoration:none;color:#2b0f35;background:var(--c);border-radius:22px;padding:22px 20px;height:100%;transition:transform .15s}
+.lists a.cd:hover{transform:translateY(-3px)}
+.lists .two{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}.lists .two a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:#2b0f35;font-weight:800}
+.lists .two .fv{background:#2b0f35;color:#ffe9df;border-radius:99px;padding:6px 16px;text-decoration:none}
 .lists b{display:block;font:400 25px/1.1 "Dela Gothic One",Impact,sans-serif}
 .lists p{margin-top:8px;font-size:16px;line-height:1.4}.lists u{display:inline-block;margin-top:12px;font-weight:800}
 </style>
@@ -336,7 +338,7 @@ body.w>:not(#wall){display:none!important}body:not(.w)>#wall{display:none}
 {
 /* EDIT HERE. Every text is a trio: [English, Italian, Spanish]. */
 const LISTS=[
- {n:["Restaurants","Ristoranti","Restaurantes"],u:"https://maps.app.goo.gl/HMstu81XVKRm7GZU6?g_st=i",c:"#ff8a6b",i:"M9 4v9a4 4 0 0 0 8 0V4M13 4v32M29 36V4c-6 3-7 10-7 17h7",t:["Yes, there are a lot. Pick your area and look there.","Sì, sono tanti. Scegli in base alla zona e guarda lì.","Sí, son muchos. Elige según la zona y mira ahí."]},
+ {n:["Restaurants","Ristoranti","Restaurantes"],u:"https://maps.app.goo.gl/HMstu81XVKRm7GZU6?g_st=i",f:"https://maps.app.goo.gl/mCWc6Q71SZkQFMRH7",c:"#ff8a6b",i:"M9 4v9a4 4 0 0 0 8 0V4M13 4v32M29 36V4c-6 3-7 10-7 17h7",t:["Yes, there are a lot. Pick your area and look there.","Sì, sono tanti. Scegli in base alla zona e guarda lì.","Sí, son muchos. Elige según la zona y mira ahí."]},
  {n:["Date night","Date night","Cita"],u:"https://maps.app.goo.gl/vjmPvXcgzY8vEiXZ7",c:"#ff7f8a",i:"M20 24c-7 0-10-5-9-14 3 0 5 1 6 3 1-4 2-7 3-8 1 1 2 4 3 8 1-2 3-3 6-3 1 9-2 14-9 14zM20 24v13M20 33c-5 0-8-2-9-6 5 0 8 2 9 6M20 31c1-4 4-6 8-6 0 4-3 6-8 6",t:["For spoiling yourselves a little.","Per viziarsi un pochino.","Para daros un caprichito."]},
  {n:["Tabernas & beers","Tabernas e birre","Tabernas y cañas"],u:"https://maps.app.goo.gl/qm1BhTQALZ66GhcDA?g_st=i",c:"#ffc04d",i:"M8 12h18v22H8zM26 17h5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-5M8 12q0-6 6-6 3-3 7 0 5 0 5 6M14 19v9M20 19v9",t:["Pinchos, tapas and cold beer, the Madrid way.","Pinchos, tapas e birra fredda, alla madrileña.","Pinchos, tapas y cerveza fría, a la madrileña."]},
  {n:["Brunch","Brunch","Brunch"],u:"https://maps.app.goo.gl/M3TB97r3zACr7LqP9?g_st=i",c:"#ffb0c8",i:"M6 14h22v10a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9zM28 17h3a4 4 0 0 1 0 9h-4M13 9q-2-3 0-5M20 9q-2-3 0-5",t:["For slow mornings.","Per mattine lente.","Para mañanas lentas."]},
@@ -446,7 +448,10 @@ document.querySelectorAll(".jump").forEach(n=>n.innerHTML=GO.map(([h,e,i,s,d])=>
 const bar=$("bar"),where=()=>{const on=!$("top").hidden&&$("top").offsetParent!==null&&$("top").getBoundingClientRect().bottom<60;if(bar.classList.toggle("on",on)===bar.inert)bar.inert=!on;let c="";GO.forEach(([h])=>{const t=$(h);if(t&&t.offsetParent!==null&&t.getBoundingClientRect().top<innerHeight*.4)c=h});
  bar.querySelectorAll("a").forEach(a=>{const me=on&&a.hash==="#"+c;if(me===a.hasAttribute("aria-current"))return;a.toggleAttribute("aria-current",me);if(me)bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2})})};
 addEventListener("scroll",where,{passive:true});addEventListener("resize",where);
-$("lists").innerHTML=LISTS.map(l=>`<li><a href="${l.u}" style="--c:${l.c}"><svg viewBox="0 0 40 40" width="52" height="52" fill="none" stroke="#2b0f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${l.i}"/></svg><div><b>${L(l.n)}</b><p>${L(l.t)}</p><u>${L(["Open the list","Apri la lista","Abrir la lista"])}</u></div></a></li>`).join("");
+$("lists").innerHTML=LISTS.map(l=>{const top=`<svg viewBox="0 0 40 40" width="52" height="52" fill="none" stroke="#2b0f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${l.i}"/></svg><div><b>${L(l.n)}</b><p>${L(l.t)}</p>`;
+ // f = link to the smaller "Lore's Favorites" list
+ return l.f?`<li><div class="cd" style="--c:${l.c}">${top}<div class="two"><a href="${l.u}">${L(["Open the full list","Apri la lista completa","Abrir la lista completa"])}</a><a class="fv" href="${l.f}"><svg viewBox="0 0 24 24" width="17" height="17" fill="#ff4f3a" aria-hidden="true"><path d="M12 21C3 14 2 10 2 7.500A5.300 5.300 0 0 1 12 5a5.300 5.300 0 0 1 10 2.500C22 10 21 14 12 21z"/></svg>Lore’s Favorites</a></div></div></div></li>`
+ :`<li><a class="cd" href="${l.u}" style="--c:${l.c}">${top}<u>${L(["Open the list","Apri la lista","Abrir la lista"])}</u></div></a></li>`}).join("");
 $("todo").innerHTML=TODO.map(o=>row(o)).join("");
 $("eatmk").innerHTML=EATMK.map(g=>`<div class="pins">${g.l.map(([n,a,i,x])=>`<a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(n+" Madrid")}&amp;query_place_id=${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-5-6-7-8-7-12a7 7 0 0 1 14 0c0 4-2 6-7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><span>${n}<small>${a}${x?`<br>${L(x)}`:""}</small></span></a>`).join("")}</div>`).join("");
 $("jazz").innerHTML=`<div class="big">${PIN}<div><b>Café Central Ateneo</b><i>${L(["Live jazz","Musica jazz live","Jazz en directo"])}</i><span class="tx">${L(["Calle del Prado 21, usually at 8 pm and 10 pm.","Calle del Prado 21, di solito alle 20 e alle 22.","Calle del Prado 21, normalmente a las 20 y a las 22 h."])}</span><div class="go"><a href="https://cafecentralmadrid.com/programacion/">${L(["Programme and tickets","Programma e biglietti","Programación y entradas"])}</a>${map("https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Central%20Ateneo%20Madrid&query_place_id=ChIJQUgqa4AoQg0R30E7m4lPeoE")}</div></div></div>`;
