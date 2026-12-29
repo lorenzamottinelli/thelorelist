@@ -45,6 +45,8 @@ html[lang=en] :is([lang=it],[lang=es]),html[lang=it] :is([lang=en],[lang=es]),ht
 .lang button[aria-pressed=true]{background:#ffe9e1;color:#2b0f35}
 .hero h1{font-size:clamp(44px,9.4vw,104px);margin-top:clamp(14px,3vw,30px);line-height:.98}
 .hero p{font-size:clamp(17px,2.2vw,22px);font-weight:600;max-width:32ch;margin-top:14px;line-height:1.35}
+/* on a computer the skyline grows with the width: grow the header too, so it never reaches the title or the text */
+@media(min-width:901px){.hero{height:max(760px,calc(312px + 30vw))}.hero>svg{top:44px}}
 @media(max-width:900px){.top .jump{display:none}.hero .top{justify-content:flex-end}.hero .in .mob{display:flex;margin-top:20px;max-width:520px}}
 @media(max-width:380px){.jump.mob a{font-size:14px;gap:4px;padding:0 3px}.jump.mob svg{width:18px}}
 @media(max-width:620px){.hero{height:clamp(740px,94svh,860px)}.hero .in .mob{display:grid;grid-template-columns:repeat(6,1fr)}.mob a{grid-column:span 2}.mob a:nth-child(3){grid-column:span 4;order:1}.mob a:nth-child(5){order:2}.mob a{justify-content:center;padding:0 6px;gap:5px;font-size:15px}.hero>svg{top:auto;height:520px;width:max(100%,568px)}}
