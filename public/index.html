@@ -494,6 +494,12 @@ document.querySelectorAll(".jump").forEach(n=>n.innerHTML=GO.map(([h,e,i,s,d])=>
 const bar=$("bar"),where=()=>{const on=!$("top").hidden&&$("top").offsetParent!==null&&$("top").getBoundingClientRect().bottom<60;if(bar.classList.toggle("on",on)===bar.inert)bar.inert=!on;let c="";GO.forEach(([h])=>{const t=$(h);if(t&&t.offsetParent!==null&&t.getBoundingClientRect().top<innerHeight*.4)c=h});
  bar.querySelectorAll("a").forEach(a=>{const me=on&&a.hash==="#"+c;if(me===a.hasAttribute("aria-current"))return;a.toggleAttribute("aria-current",me);if(me)bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2})})};
 addEventListener("scroll",where,{passive:true});addEventListener("resize",where);
+/* visitor count and taps on my maps: GoatCounter, no cookies, only on the real site */
+if(location.hostname==="thelorelist.web.app"){
+ const MAPS={"https://maps.app.goo.gl/h627CRcUfiHru5Nv9":"Sights","https://maps.app.goo.gl/iakUEGSyyNFPbPp86":"Rooftops"};
+ LISTS.forEach(l=>{MAPS[l.u]=l.n[0]+(l.f?": full list":"");if(l.f)MAPS[l.f]=l.n[0]+": Lore’s Favorites";if(l.g)MAPS[l.g]=l.n[0]+": free tapas"});
+ for(const ev of["click","auxclick"])document.addEventListener(ev,e=>{const t=MAPS[e.target.closest?.("a")?.getAttribute("href")];if(t&&e.button<2)window.goatcounter?.count?.({path:"map-"+t.toLowerCase().replace(/[^a-z]+/g,"-"),title:t,event:true})},true);
+ const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://thelorelist.goatcounter.com/count";document.head.append(g)}
 $("lists").innerHTML=LISTS.map(l=>{const top=`<svg viewBox="0 0 40 40" width="52" height="52" fill="none" stroke="#2b0f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${l.i}"/></svg><div><b>${L(l.n)}</b><p>${L(l.t)}</p>`;
  // f = link to the smaller "Lore's Favorites" list
  return l.f?`<li><div class="cd" style="--c:${l.c}">${top}<div class="two"><a href="${l.u}">${L(["Open the full list","Apri la lista completa","Abrir la lista completa"])}</a><a class="fv" href="${l.f}"><svg viewBox="0 0 24 24" width="17" height="17" fill="#ff4f3a" aria-hidden="true"><path d="M12 21C3 14 2 10 2 7.500A5.300 5.300 0 0 1 12 5a5.300 5.300 0 0 1 10 2.500C22 10 21 14 12 21z"/></svg>Lore’s Favorites</a>${l.g?`<a class="fg" href="${l.g}">${L(["Free tapas","Tapas gratis","Tapas gratis"])}</a>`:""}</div></div></div></li>`
