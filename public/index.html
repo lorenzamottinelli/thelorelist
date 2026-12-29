@@ -250,6 +250,10 @@ html[lang=en] :is([lang=it],[lang=es]),html[lang=it] :is([lang=en],[lang=es]),ht
 .food svg{flex:none;width:24px;height:24px}.food path{opacity:0}
 .food [aria-pressed=true]{background:var(--ink);color:var(--rose)}.food [aria-pressed=true] path{opacity:1}
 .tip{margin-top:32px;max-width:62ch}
+.rain{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}.rain i{position:absolute;top:0;animation:rain linear both}.rain svg{display:block;width:100%;overflow:visible}
+@keyframes rain{from{transform:translate(0,-130px) rotate(var(--a))}to{transform:translate(var(--x),calc(100vh + 130px)) rotate(var(--b))}}
+/* on phones the list slides sideways instead of growing down */
+@media(max-width:899px){#eat h3{margin-top:22px}.food{--e:max(5vw,18px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;justify-content:start;overflow-x:auto;margin-inline:calc(-1*var(--e));padding:3px var(--e) 6px;scroll-padding-inline:var(--e);scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}.food::-webkit-scrollbar{display:none}.food button{scroll-snap-align:start}#f0{grid-template-rows:repeat(3,auto)}.tip{margin-top:26px}}
 </style>
 <section id="eat"><div class="in">
 <h2><span lang="en">Eat your way through it</span><span lang="it">Da provare almeno una volta</span><span lang="es">Hay que probarlo al menos una vez</span></h2>
@@ -333,7 +337,7 @@ body.w>:not(#wall){display:none!important}body:not(.w)>#wall{display:none}
 .make .sw{width:44px;min-height:44px;padding:0;background:var(--c)}.make .sw[aria-pressed=true]{background:var(--c);outline:4px solid var(--cream);outline-offset:2px;border-color:#2b0f35}
 .make label,.make .lb{display:block;font-weight:800;margin:0 0 8px}.make .lb:not(:first-child),.make label:not(:first-child){margin-top:20px}
 .make input{width:100%;min-height:50px;font:600 17px Figtree,system-ui,sans-serif;border:0;border-radius:14px;padding:10px 14px;background:#fff;color:#2b0f35}
-#photo button{display:inline-flex;align-items:center;gap:8px}.make .em{width:48px;min-height:48px;padding:0;font-size:25px;border-color:transparent}.make .em[aria-pressed=true]{border-color:var(--cream);background:#ffffff2e}
+#photo button{display:inline-flex;align-items:center;gap:8px}.make .em{width:48px;min-height:48px;padding:0;font-size:25px;border-color:transparent}@media(max-width:899px){#emo{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,48px);grid-auto-columns:51px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:6px;scrollbar-width:none}#emo::-webkit-scrollbar{display:none}}.make .em[aria-pressed=true]{border-color:var(--cream);background:#ffffff2e}
 #send{margin-top:22px;width:100%;min-height:58px;background:var(--hot);border:0;font-size:19px;color:#2b0f35}#send:disabled{opacity:.55}
 #msg{margin-top:12px;font-weight:600;min-height:1.5em}.small{font-size:15px}
 #board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,170px),1fr));gap:26px 18px;margin-top:34px;align-items:start}
@@ -552,7 +556,41 @@ if(!Array.isArray(ate))ate=[];
 const all=FOOD.flat().map(f=>f[0]);ate=ate.filter(x=>all.includes(x));
 FOOD.forEach((g,i)=>$("f"+i).innerHTML=g.map(([k,n,t])=>`<button data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.5 3.5L17 9"/></svg><span>${L(n)}${t?`<small>${L(t)}</small>`:""}</span></button>`).join(""));
 const show=()=>{document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",ate.includes(b.dataset.k)));const n=ate.length,m=all.length;$("fill").style.width=n/m*100+"%";$("count").innerHTML=n===m?L([`${m}/${m}. Certified madrileño.`,`${m}/${m}. Madrileño ad honorem.`,`${m}/${m}. Madrileño de honor.`]):L([`${n} of ${m} tried`,`${n} su ${m} provati`,`${n} de ${m} probados`]);$("nudge").innerHTML=n>2&&!get("lore-signed","")?`${L(["You’ve clearly been here.","Si vede che Madrid la conosci.","Se nota que conoces Madrid."])} <a href="#wall">${L(["Sign the wall","Firma il muro","Firma el muro"])}</a>`:""};
-$("eat").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;ate=ate.includes(k)?ate.filter(x=>x!==k):[...ate,k];put("lore-ate",JSON.stringify(ate));show()});
+/* food rain: one small drawing per dish, same ink line as the rest of the site */
+const tube=(d,c,w,x="")=>`<path d="${d}" stroke-width="${w+6}"/><path d="${d}" stroke="${c}" stroke-width="${w}"/>${x}`;
+const glass=c=>`<path d="M18 7h28c4 17-2 29-14 29S14 24 18 7z" fill="#fff8ec"/><path d="M18 19h28c0 10-5 15.5-14 15.5S18 29 18 19z" fill="${c}" stroke="none"/><path d="M18 7h28c4 17-2 29-14 29S14 24 18 7zM32 36v20M21 57h22M17.5 18h29"/>`;
+const bottle=(c,l)=>`<path d="M26 5h12v14c7 4 9 9 9 16v23H17V35c0-7 2-12 9-16z" fill="${c}"/><path d="M26 5h12v8H26z" fill="${l}"/><path d="M17 36h30v14H17z" fill="#fff3dc"/><path d="M27 41h.1M32 41h.1M37 41h.1M29.5 45h.1M34.5 45h.1" stroke="${l}" stroke-width="4.5"/>`;
+const ART={
+pan:`<path d="M8 40C4 27 19 12 36 10c15-2 23 9 19 22-4 15-19 24-32 22-8-1-13-7-15-14z" fill="#e59d47"/><path d="M15 39c-2-10 10-21 21-22 11-1 15 6 13 14-4 11-15 17-25 16-5-1-8-4-9-8z" fill="#ff6a4d" stroke="none"/><path d="M24 34l2 2M34 24l2 1M38 33l-2 2M28 27h.1M31 40h.1" stroke="#ffe3b0"/>`,
+churros:tube("M32 55C10 40 12 10 32 10s22 30 0 45z","#d98a3d",9,'<path d="M32 55C10 40 12 10 32 10s22 30 0 45z" stroke="#ffd08a" stroke-width="3" stroke-dasharray="1 7"/>'),
+tortilla:`<path d="M5 29v13l53 9V37z" fill="#ffe08a"/><path d="M5 29L38 11c11 4 19 14 20 26z" fill="#f2a93b"/><path d="M15 39l6 1M30 41l7 1M45 46l5 1" stroke="#f2a93b"/><path d="M28 25l5-2M42 28l4 1M38 19h.1" stroke="#c9702a"/>`,
+torreznos:`<path d="M7 22q7-9 15-2t16-1 19-1v23q-8 9-17 2t-16 1-17 2z" fill="#c9582a"/><path d="M8.5 30q8-6 15 0t16-1 16-1" stroke="#ffe3c0" stroke-width="5"/><path d="M8.5 39q8-5 15 0t16-1 16-1" stroke="#ffe3c0" stroke-width="3"/><path d="M14 20h.1M30 21h.1M46 18h.1" stroke="#ffc04d" stroke-width="4"/>`,
+gilda:`<path d="M7 57L57 7"/><circle cx="18" cy="46" r="8.5" fill="#9dbb45"/><circle cx="46" cy="18" r="8.5" fill="#9dbb45"/><path d="M16 45h.1M44 17h.1" stroke="#ff4f3a" stroke-width="5"/><path d="M23 31q-4-9 4-10t9 5 7 7-5 8-9-1-6-9z" fill="#b5563a"/><path d="M29 27l8 9" stroke="#ffd2b8"/><path d="M38 42q8 1 13 10-11 1-16-6z" fill="#5fae5a"/>`,
+jamon:`<path d="M10 22C18 6 43 6 53 19c8 11 1 27-12 33-11 5-24 2-29-9-3-7-5-14-2-21z" fill="#ffe3d0"/><path d="M17 25c6-11 23-11 30-2 5 8 0 19-10 23-8 3-16 1-19-7-2-5-3-9-1-14z" fill="#c92f3f" stroke="none"/><path d="M23 27q8-6 16-2M24 36q9-5 18-1M31 43l6-2" stroke="#ffb7ad" stroke-width="2.5"/>`,
+manchego:`<path d="M32 6L7 44q25 11 50 0z" fill="#ffe9a8"/><path d="M7 44q25 11 50 0l2 8q-27 11-54 0z" fill="#8a5a33"/><path d="M31 24h.1M25 36h.1M38 35h.1M33 43h.1" stroke="#e8b84f" stroke-width="4.5"/><path d="M14 51.5l3-3M24 54.5l3-3.5M35 55l3-4M46 52.5l2-4" stroke-width="2"/>`,
+gambas:tube("M47 17C25 9 9 25 17 42c4 8 14 10 22 7","#ff8a66",11,'<path d="M33 9l-1 11M20 16l6 9M12 30l11 1M15 45l9-6" stroke-width="2.5"/>')+`<path d="M39 49l13-5-3 8 5 6-14-2z" fill="#ff6a4d"/><path d="M45 17h.1" stroke-width="5"/><path d="M52 17q7 1 7 11M51 13q8-2 9-7" stroke-width="2.5"/>`,
+bravas:`<path d="M9 27L29 12l25 9 2 21-20 13-24-9z" fill="#ffcf5a"/><path d="M9 27L29 12l25 9q3 9-4 10-5 0-5 7t-6 3q-2-8-9-6t-9-3q-9 5-12-5z" fill="#ff4f3a"/><path d="M27 20l7-2" stroke="#ffb7a0"/>`,
+croquetas:`<ellipse cx="32" cy="32" rx="25" ry="15" transform="rotate(-24 32 32)" fill="#d98a3d"/><path d="M18 36h.1M25 30h.1M33 25h.1M43 23h.1M27 40h.1M36 34h.1M45 31h.1" stroke="#ffd08a" stroke-width="4"/>`,
+calamares:tube("M32 14c12 0 19 8 18 18s-8 18-19 18-18-9-17-19 8-17 18-17z","#efa93f",12,'<path d="M20 22h.1M33 13h.1M46 22h.1M50 36h.1M38 49h.1M23 47h.1M14 34h.1" stroke="#ffe0a0" stroke-width="4"/>'),
+huevos:`<path d="M6 20l6-5 24 30-6 5zM50 9l7 5-20 34-7-5zM24 6h8v42h-8z" fill="#ffcf5a"/><path d="M12 34c0-10 9-8 14-12s12-5 17 1 13 6 13 15-8 9-13 14-14 6-19 1-12-9-12-19z" fill="#fffaf0"/><circle cx="33" cy="37" r="8.5" fill="#ffb02e"/><path d="M30 34h.1" stroke="#fff" stroke-width="4"/>`,
+pimientos:`<path d="M20 19c-13 5-10 28 3 36 6 4 12 4 18 0 13-8 16-31 3-36-6-3-9 1-12 1s-6-4-12-1z" fill="#ff4f3a"/><path d="M32 20c0-7 2-11 8-13" stroke-width="6"/><path d="M32 19c0-6 2-10 7-12" stroke="#5fae5a"/><path d="M21 31q3 7 1 13M41 30q3 6-1 14M32 40v7" stroke-width="4"/>`,
+padron:`<path d="M20 15c14-7 30 5 34 22 2 9-1 15-6 18-1-9-9-12-19-15-14-4-20-19-9-25z" fill="#5fae5a"/><path d="M20 16C16 14 12 11 11 6" stroke-width="5"/><path d="M27 22q12 2 17 13" stroke="#a5d890"/><path d="M24 31h.1M35 25h.1M38 37h.1M47 41h.1" stroke="#fff" stroke-width="3.5"/>`,
+gazpacho:`<path d="M7 26h50c0 17-10 29-25 29S7 43 7 26z" fill="#fff3dc"/><ellipse cx="32" cy="26" rx="25" ry="9" fill="#ff5a3d"/><path d="M22 25h.1M30 28h.1M40 24h.1" stroke="#5fae5a" stroke-width="5.5"/><path d="M34 22h.1M47 27h.1" stroke="#ffe3b0" stroke-width="4.5"/><path d="M22 47q9 4 20 0" stroke="#ff9dba"/>`,
+queso:`<path d="M5 25v19l53 10V34z" fill="#fff0bd"/><path d="M5 25L38 8c12 4 19 14 20 26z" fill="#9a5226"/><path d="M27 21l6-3M42 24l5 2" stroke="#d98a3d"/><path d="M14 38l7 1.5M34 41l9 2" stroke="#ffd56b"/>`,
+tinto:`<path d="M42 4L34 30"/><path d="M14 14h36l-5 44H19z" fill="#fff8ec"/><path d="M15.5 22h33l-4 34.5h-25z" fill="#d42a45" stroke="none"/><path d="M22 28l9-2 2 9-9 2zM34 38l8 1-1 8-8-1z" fill="#ffc9cf" stroke-width="2.5"/><path d="M14 14h36l-5 44H19z"/><circle cx="16" cy="15" r="9.5" fill="#ffe14d"/><path d="M16 9v12M10 15h12" stroke="#fffbe0" stroke-width="2.5"/>`,
+vermut:`<path d="M11 18h42l-4 38H15z" fill="#fff8ec"/><path d="M12 26h40l-3 29H15z" fill="#a8321f" stroke="none"/><path d="M19 34l10-2 2 10-10 2z" fill="#e39a84" stroke-width="2.5"/><path d="M11 18h42l-4 38H15z"/><path d="M34 26a11 11 0 0 1 21-7z" fill="#ff9a2e"/><path d="M8 8l28 26" stroke-width="2.5"/><circle cx="21" cy="20" r="6.5" fill="#9dbb45"/><path d="M20 19h.1" stroke="#ff4f3a" stroke-width="4"/>`,
+rioja:glass("#c4243f"),ribera:bottle("#4a1230","#ff4f3a"),verdejo:glass("#f4dd6b"),albarino:bottle("#a9cf7c","#ffc04d"),
+bocadillo:`<g transform="rotate(-14 32 32)"><path d="M3 38h58q1 12-11 12H14Q2 50 3 38z" fill="#e59d47"/><g stroke-width="2.5" fill="#ffd27a"><circle cx="13" cy="35" r="6.5"/><circle cx="26" cy="36" r="6.5"/><circle cx="39" cy="35" r="6.5"/><circle cx="51" cy="36" r="6.5"/></g><path d="M13 35h.1M26 36h.1M39 35h.1M51 36h.1" stroke-width="4"/><path d="M2 31c0-10 7-15 17-15h26c10 0 17 5 17 15q-30 4-60 0z" fill="#e59d47"/><path d="M16 21l4 5M27 20l4 5M38 20l4 5M49 21l3 4" stroke="#fff0c9"/></g>`,
+cocido:`<path d="M10 29h44l-3 20q-1 7-9 7H22q-8 0-9-7z" fill="#c9582a"/><path d="M10 35H4v7h7M54 35h6v7h-7"/><g stroke-width="2.5"><circle cx="18" cy="26" r="5.5" fill="#f2cd7c"/><circle cx="46" cy="26" r="5.5" fill="#f2cd7c"/><circle cx="37" cy="25" r="5.5" fill="#f2cd7c"/><path d="M22 27l3-10 8 3-3 9z" fill="#ff8a3a"/></g><path d="M8 29h48" stroke-width="5"/><path d="M24 11q-4-4 0-8M40 13q-4-4 0-8" stroke-width="2.5"/>`,
+callos:`<path d="M5 29h54q-2 24-19 26H24Q7 53 5 29z" fill="#b9502b"/><ellipse cx="32" cy="29" rx="27" ry="11" fill="#e2502c"/><path d="M15 28q4-5 8 0t7-1M38 34q4-4 8 0" stroke="#ffe9cf" stroke-width="6"/><circle cx="39" cy="25" r="5" fill="#a3202c" stroke-width="2.5"/><circle cx="27" cy="35" r="4" fill="#a3202c" stroke-width="2.5"/>`,
+cerveza:`<path d="M15 16h34l-5 42H20z" fill="#ffc04d"/><path d="M25 30l1 18M34 30v18" stroke="#ffe5a6"/><path d="M13 20c-5-8 5-13 9-8 2-8 15-8 17-1 7-4 14 4 10 9-3 3-6 0-8 2-2 6-7 5-8 0-6 3-15 3-20-2z" fill="#fffaf0"/>`
+};
+/* ticking a dish makes it rain down the page */
+const rain=k=>{if(!ART[k]||matchMedia("(prefers-reduced-motion:reduce)").matches||document.querySelectorAll(".rain").length>3)return;
+ const R=(a,b)=>a+Math.random()*(b-a),n=innerWidth>800?34:20,w=document.createElement("div");w.className="rain";w.setAttribute("aria-hidden","true");
+ w.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${((i*7%n+R(.1,.9))/n*100-5).toFixed(1)}%;width:${R(44,innerWidth>800?92:74)|0}px;--x:${R(-60,60)|0}px;--a:${R(-160,160)|0}deg;--b:${R(-160,160)|0}deg;animation-duration:${R(2.4,4).toFixed(2)}s;animation-delay:${R(0,1.3).toFixed(2)}s"><svg viewBox="0 0 64 64" fill="none" stroke="#2b0f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ART[k]}</svg></i>`).join("");
+ document.body.append(w);setTimeout(()=>w.remove(),5600)};
+$("eat").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;if(!ate.includes(k))rain(k);ate=ate.includes(k)?ate.filter(x=>x!==k):[...ate,k];put("lore-ate",JSON.stringify(ate));show()});
 show();
 
 const lang=l=>{document.documentElement.lang=l;document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l))};
@@ -563,7 +601,7 @@ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lang(b.dataset.l
    On Firebase Hosting (thelorelist.web.app) signatures are shared through Firestore, collection "wall".
    Anywhere else there is no database, so they stay on this device and the page says so. */
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const EMO=["🍷","💃","☀️","🥘","🎤","⛷️","🍺","❤️"],INK=["#2b0f35","#ff4f3a","#ffc04d","#2fa58f","#4a7dff","#ff7fa8"];
+const EMO=["🍷","💃","☀️","🥘","🎤","⛷️","🍺","❤️",/* always add at the end: old stickers remember the position */"😂","😍","🥰","😎","🤩","🥳","😜","😋","🤤","😴","🥵","🤯","😭","😇","🤠","🥹","😏","🤪","🥴","🤢","🫠","😱","🤓","😘","👏","💋","🔥","🌈"],INK=["#2b0f35","#ff4f3a","#ffc04d","#2fa58f","#4a7dff","#ff7fa8"];
 const QUICK=[["Best trip ever","Viaggio top","Viajazo"],["Ate everything","Ho mangiato tutto","Me lo comí todo"],["Still hungover","Ancora in hangover","Aún con resaca"],["Moving here","Mi trasferisco qui","Me mudo aquí"],["","Bella ma non ci vivrei"]]; /* no English text = shown in Italian only */
 /* drawing = list of strokes [ink, width, x, y, dx, dy, dx, dy, ...] on a 200 x 200 sheet; a sticker on it is [-1, emoji, x, y] */
 /* a photo is a small square JPEG written as text; anything else is ignored, so nobody can sneak in a link or code */
@@ -606,7 +644,7 @@ $("file").onchange=async()=>{const f=$("file").files[0];$("file").value="";if(!f
  if(!t){say(["I can’t open this photo. Try another one, or a screenshot of it.","Non riesco ad aprire questa foto. Provane un’altra, o un suo screenshot.","No puedo abrir esta foto. Prueba con otra, o con una captura de pantalla."]);return}pic=t;$("msg").innerHTML="";tools()};
 const tools=()=>{photo();
  $("tools").innerHTML=INK.map((c,i)=>`<button class="sw" data-c="${i}" style="--c:${c}" aria-label="Colour ${i+1}" aria-pressed="${i===ink}"></button>`).join("")+`<button data-w>${wid>9?L(["Thin","Fine","Fino"]):L(["Thick","Spesso","Grueso"])}</button><button data-u>${L(["Undo","Annulla","Deshacer"])}</button><button data-x>${L(["Clear","Cancella","Borrar"])}</button>`;
- $("emo").innerHTML=EMO.map((x,i)=>`<button class="em" data-e="${i}">${x}</button>`).join("");pad();keep()};
+ $("emo").firstChild||($("emo").innerHTML=EMO.map((x,i)=>[x,i]).sort((a,b)=>(a[1]<8)-(b[1]<8)).map(([x,i])=>`<button class="em" data-e="${i}">${x}</button>`).join(""));pad();keep()};
 $("tools").onclick=e=>{const b=e.target.closest("button"),d=b?.dataset;if(!d)return;
  if(d.c)ink=+d.c;if("w"in d)wid=wid>9?6:15;if("u"in d)str=str.slice(0,-1);if("x"in d)str=[];tools()};
 const full=()=>{const f=JSON.stringify(str).length>8500;if(f)say(["The sheet is full, stick it up!","Foglio pieno, attaccalo!","Hoja llena, ¡pégala!"]);return f};
