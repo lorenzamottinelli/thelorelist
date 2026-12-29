@@ -252,6 +252,8 @@ html[lang=en] :is([lang=it],[lang=es]),html[lang=it] :is([lang=en],[lang=es]),ht
 .tip{margin-top:32px;max-width:62ch}
 .rain{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}.rain i{position:absolute;top:0;animation:rain linear both}.rain svg{display:block;width:100%;overflow:visible}
 @keyframes rain{from{transform:translate(0,-130px) rotate(var(--a))}to{transform:translate(var(--x),calc(100vh + 130px)) rotate(var(--b))}}
+.rain .run{position:absolute;top:34vh;left:0;width:clamp(150px,34vw,300px);animation:run 3.2s .5s cubic-bezier(.35,.1,.5,1) both}
+@keyframes run{from{transform:translate(-110%,-22vh) rotate(14deg)}to{transform:translate(110vw,30vh) rotate(14deg)}}
 /* on phones the list slides sideways instead of growing down */
 @media(max-width:899px){#eat h3{margin-top:22px}.food{--e:max(5vw,18px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;justify-content:start;overflow-x:auto;margin-inline:calc(-1*var(--e));padding:3px var(--e) 6px;scroll-padding-inline:var(--e);scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}.food::-webkit-scrollbar{display:none}.food button{scroll-snap-align:start}#f0{grid-template-rows:repeat(3,auto)}.tip{margin-top:26px}}
 </style>
@@ -662,12 +664,19 @@ $("pad").addEventListener("pointerdown",e=>{e.preventDefault();[lx,ly]=at(e);mv=
 $("pad").addEventListener("pointermove",e=>{if(!cur&&!mv)return;const[x,y]=at(e);if(mv){mv[2]=inside(mv[2]+x-lx);mv[3]=inside(mv[3]+y-ly);lx=x;ly=y;pad();return}if(Math.hypot(x-lx,y-ly)<2||cur.length>1200)return;cur.push(x-lx,y-ly);lx=x;ly=y;pad()});
 for(const x of["pointerup","pointercancel"])$("pad").addEventListener(x,()=>{if(cur||mv){cur=mv=null;keep()}});
 const say=t=>$("msg").innerHTML=L(t);
+/* a new sticker is celebrated: confetti, the emojis used on it, and the skier racing across */
+const BIT=c=>['<path d="M14 24l34-8 4 17-34 8z" fill="'+c+'"/>','<circle cx="32" cy="32" r="13" fill="'+c+'"/>','<path d="M32 52C8 36 12 14 24 14q6 0 8 7 2-7 8-7c12 0 16 22-8 38z" fill="'+c+'"/>','<path d="M32 9l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 26l16-2z" fill="'+c+'"/>'];
+const party=em=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const R=(a,b)=>a+Math.random()*(b-a),big=innerWidth>800,n=big?80:46,w=document.createElement("div");w.className="rain";w.setAttribute("aria-hidden","true");
+ w.innerHTML=Array.from({length:n},(_,i)=>{const e=em.length&&i%3===0&&em[(i/3)%em.length];
+  return`<i style="left:${((i*7%n+R(.1,.9))/n*100-4).toFixed(1)}%;width:${(e?R(38,60):R(22,46))|0}px;--x:${R(-90,90)|0}px;--a:${R(-200,200)|0}deg;--b:${R(-500,500)|0}deg;animation-duration:${R(2.4,4.4).toFixed(2)}s;animation-delay:${R(0,1.8).toFixed(2)}s"><svg viewBox="0 0 64 64" stroke="#2b0f35" stroke-width="4" stroke-linejoin="round">${e?`<text x="32" y="34" font-size="50" stroke="none" text-anchor="middle" dominant-baseline="central">${e}</text>`:BIT(INK[1+i%5])[i%4]}</svg></i>`}).join("")+'<svg class="run" viewBox="-110 -125 200 135"><use href="#skier"/></svg>';
+ $("wall").append(w);setTimeout(()=>w.remove(),6600)};
 $("send").onclick=async()=>{const n=$("nm").value.trim();
  if(!n){say(["Just a name or nickname and you’re done.","Manca solo un nome o soprannome.","Solo falta un nombre o apodo."]);$("nm").focus();return}
  if(!str.length&&!pic){say(["Draw something, or add a sticker or a photo first.","Prima disegna qualcosa, o aggiungi uno sticker o una foto.","Primero dibuja algo, o añade un sticker o una foto."]);return}
  $("send").disabled=true;say(["Sticking…","Attacco…","Pegando…"]);
  const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),n:n.slice(0,24),m:$("tx").value.trim().slice(0,80),k:"draw",d:JSON.stringify(str),e:-1,...(pic?{p:pic}:{})};
- try{await save(o);mine=o.id;put("lore-signed",mine);str=[];pic="";$("tx").value="";tools();showWall();say(["You’re on the wall. Legend.","Sei sul muro. Leggenda.","Ya estás en el muro. Leyenda."]);$("total").scrollIntoView({block:"start"})}
+ try{await save(o);mine=o.id;put("lore-signed",mine);party(str.filter(q=>q[0]===-1).map(q=>EMO[q[1]]).filter(Boolean));str=[];pic="";$("tx").value="";tools();showWall();say(["You’re on the wall. Legend.","Sei sul muro. Leggenda.","Ya estás en el muro. Leyenda."]);$("total").scrollIntoView({block:"start"})}
  catch{say(["That didn’t stick. Your sticker is safe, try again in a moment.","Non si è attaccato. Lo sticker è salvo, riprova tra un attimo.","No se ha pegado. Tu sticker está a salvo, prueba en un momento."])}
  $("send").disabled=false};
 $("more").onclick=async()=>{lim+=24;try{await load()}catch{}showWall()};
