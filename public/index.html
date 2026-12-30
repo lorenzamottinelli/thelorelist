@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="https://thelorelist.web.app/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--ink:light-dark(#2b0f35,#ffe9e1);--plum:light-dark(#2b0f35,#1c0823);--rose:light-dark(#ff9dba,#6b1a3f);--gold:light-dark(#ffc04d,#6a3a08);--sky:light-dark(#fff,#2b0f35);--hot:#ff4f3a;--mint:light-dark(#8fe0d0,#124a45);--brick:light-dark(#7dd1c1,#175650);--cream:#ffe9e1}
+:root{color-scheme:light dark;--ink:light-dark(#2b0f35,#ffe9e1);--plum:light-dark(#2b0f35,#1c0823);--rose:light-dark(#ff9dba,#6b1a3f);--gold:light-dark(#ffc04d,#6a3a08);--sky:light-dark(#fff,#2b0f35);--hot:#ff4f3a;--mint:light-dark(#8fe0d0,#124a45);--brick:light-dark(#ee9a7f,#5e2a26);--brick2:light-dark(#e78a6e,#6c332c);--brick3:light-dark(#f4ab92,#522220);--mortar:light-dark(#fcc5ae,#431a1b);--cream:#ffe9e1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
@@ -297,7 +297,16 @@ footer h2{color:inherit}footer a{font-weight:800;display:inline-block;padding:10
 
 
 <style>
-#sign{background:var(--mint);background-image:linear-gradient(var(--brick) 2px,transparent 2px),linear-gradient(90deg,var(--brick) 2px,transparent 2px);background-size:100% 44px,88px 100%}
+/* brick wall: rows of 40px, bricks of 96px shifted by half every other row, a few in another shade */
+#sign,#wall{background:
+ linear-gradient(var(--mortar) 3px,#0000 3px) 0 0/100% 40px,
+ conic-gradient(from 270deg at 3px 40px,var(--mortar) 90deg,#0000 0) 0 0/96px 80px,
+ conic-gradient(from 270deg at 3px 40px,var(--mortar) 90deg,#0000 0) 48px 40px/96px 80px,
+ conic-gradient(from 270deg at 96px 40px,var(--brick2) 90deg,#0000 0) 96px 80px/480px 400px,
+ conic-gradient(from 270deg at 96px 40px,var(--brick2) 90deg,#0000 0) 240px 280px/672px 560px,
+ conic-gradient(from 270deg at 96px 40px,var(--brick3) 90deg,#0000 0) 336px 120px/576px 480px,
+ conic-gradient(from 270deg at 96px 40px,var(--brick3) 90deg,#0000 0) 0 320px/768px 640px,
+ var(--brick)}
 .cta{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:10px 26px;border:0;border-radius:99px;background:var(--hot);color:#2b0f35;font-weight:800;font-size:18px;text-decoration:none}
 .strip{display:flex;gap:16px;margin:26px 0;flex-wrap:wrap}.strip .stk{width:clamp(120px,28vw,170px)}
 .stk{position:relative;background:#fff;color:#2b0f35;border-radius:20px;padding:10px 10px 12px;transform:rotate(var(--r,0deg));box-shadow:0 3px 0 #2b0f3533;overflow-wrap:anywhere}
@@ -326,7 +335,7 @@ footer h2{color:inherit}footer a{font-weight:800;display:inline-block;padding:10
 
 <style>
 body.w>:not(#wall){display:none!important}body:not(.w)>#wall{display:none}
-#wall{min-height:100vh;padding:0;background:var(--mint);background-image:linear-gradient(var(--brick) 2px,transparent 2px),linear-gradient(90deg,var(--brick) 2px,transparent 2px);background-size:100% 44px,88px 100%}
+#wall{min-height:100vh;padding:0}
 #wall .in{padding:18px max(5vw,18px) 72px}#wall h1{font-size:clamp(36px,7vw,72px);margin-top:26px}
 .back{font-weight:800;padding:10px 0}
 .make{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--plum);color:var(--cream);border-radius:28px;padding:clamp(16px,3vw,32px);margin-top:26px}
@@ -403,7 +412,7 @@ const HOODS=[
  {z:1,n:["Casa de","Campo"],p:"-4,204 15,254 17,335 32,417 70,506 79,575 -4,575",c:[32,525],k:["park"],s:[["Park"],["Parco"],["Parque"]],t:["The big park on the west side of the city.","Il grande parco a ovest della città.","El parque grande al oeste de la ciudad."],m:"Casa de Campo Madrid"}
 ];
 const FOOD=[[
- ["pan","Pan y tomate"],["churros","Churros con chocolate"],["tortilla","Tortilla de patatas",["(potato omelette)","(frittata di patate)",""]],["torreznos","Torreznos",["(crispy pork belly)","(pancetta croccante)",""]],["gilda","Gildas",["(olive, anchovy and pickled pepper skewer)","(spiedino di oliva, acciuga e peperoncino)",""]],["jamon","Jamón"],["manchego","Manchego",["(sheep’s cheese)","(formaggio di pecora)",""]],["gambas","Gambas al ajillo",["(garlic prawns)","(gamberi all’aglio)",""]],["bravas","Patatas bravas",["(potatoes with spicy sauce)","(patate con salsa piccante)",""]],["croquetas","Croquetas"],["calamares","Calamares fritos",["(fried squid)","",""]],["huevos","Huevos rotos",["(fried eggs on French fries)","(uova fritte su patatine)",""]],["pimientos","Pimientos asados",["(roasted peppers)","(peperoni arrostiti)",""]],["padron","Pimientos de Padrón",["(small fried green peppers)","(peperoncini verdi fritti)",""]],["gazpacho","Gazpacho"],["queso","Tarta de queso",["(cheesecake)","(cheesecake)",""]]
+ ["pan","Pan y tomate"],["churros","Churros con chocolate"],["tortilla","Tortilla de patatas",["(potato omelette)","(frittata di patate)",""]],["torreznos","Torreznos",["(crispy pork belly)","(pancetta croccante)",""]],["gilda","Gildas",["(olive and anchovy skewer)","(spiedino di oliva e acciuga)",""]],["jamon","Jamón"],["manchego","Manchego",["(sheep’s cheese)","(formaggio di pecora)",""]],["gambas","Gambas al ajillo",["(garlic prawns)","(gamberi all’aglio)",""]],["bravas","Patatas bravas",["(potatoes with spicy sauce)","(patate con salsa piccante)",""]],["croquetas","Croquetas"],["calamares","Calamares fritos",["(fried squid)","",""]],["huevos","Huevos rotos",["(fried eggs on French fries)","(uova fritte su patatine)",""]],["pimientos","Pimientos asados",["(roasted peppers)","(peperoni arrostiti)",""]],["padron","Pimientos de Padrón",["(small fried green peppers)","(peperoncini verdi fritti)",""]],["gazpacho","Gazpacho"],["queso","Tarta de queso",["(cheesecake)","(cheesecake)",""]]
 ],[
  ["tinto","Tinto de verano",["(red wine with lemon soda)","(vino rosso con gassosa)",""]],["vermut",["Vermouth","Vermouth","Vermut"]],["rioja",["Red: Rioja","Rosso: Rioja","Tinto: Rioja"]],["ribera",["Red: Ribera del Duero","Rosso: Ribera del Duero","Tinto: Ribera del Duero"]],["verdejo",["White: Verdejo","Bianco: Verdejo","Blanco: Verdejo"]],["albarino",["White: Albariño","Bianco: Albariño","Blanco: Albariño"]]
 ],[
