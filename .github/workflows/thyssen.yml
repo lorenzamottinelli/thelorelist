@@ -1,0 +1,37 @@
+# Three times a day: first free entry time at the Museo Thyssen, then the site goes online again.
+name: Thyssen first free slot
+on:
+  schedule:
+    - cron: "34 6,12,19 * * *" # UTC: 7:34, 13:34 and 20:34 in Madrid in winter, one hour later in summer
+  push:
+    branches: [main]
+    paths: ["tools/thyssen.mjs", ".github/workflows/thyssen.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: thyssen
+jobs:
+  slot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium
+      - run: node tools/thyssen.mjs
+      - name: Save and put online
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --stat -- public/index.html
+          git config user.name lorenzamottinelli
+          git config user.email 40868201+lorenzamottinelli@users.noreply.github.com
+          git add public/index.html
+          git commit -m "Thyssen: update slot"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
