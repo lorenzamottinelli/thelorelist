@@ -16,14 +16,16 @@ async function look() {
     await page.waitForTimeout(4000);
     const text = await page.locator("main").innerText();
     for (let month = 0; month < 3; month++) {
-      const free = await days.evaluateAll(l => l.filter(e => !/not available|no disponible/i.test(e.ariaLabel) && e.getAttribute("aria-disabled") !== "true" && !e.disabled).map(e => e.ariaLabel));
+      const free = await days.evaluateAll(l => l.filter(e => !/not available|no disponible/i.test(e.ariaLabel) && e.getAttribute("aria-disabled") !== "true" && !e.disabled && !/blocked/.test(e.className)).map(e => e.ariaLabel));
       console.log("free days:", free.length, free[0] ?? "-");
-      for (const label of free.slice(0, 1)) {
+      for (const label of free.slice(0, 2)) {
         const p = label.match(/(\d{1,2}) de (\p{L}+) de (\d{4})/u), d = p && iso(p[1], p[2], p[3]);
         if (!d) throw new Error("unknown day: " + label);
-        await days.and(page.locator(`[aria-label="${label}"]`)).first().click();
+        // the page preselects today even when it is sold out: then no times appear and the next day counts
+        const preset = /^selected|^seleccionad/i.test(label);
+        try { await days.and(page.locator(`[aria-label="${label}"]`)).first().click({ timeout: 10000 }); } catch (e) { if (preset) { console.log("cannot open", label); continue; } throw e; }
         const times = page.locator("button, [role=button]").filter({ hasText: /^\s*\d{2}:\d{2}\s*$/ });
-        await times.first().waitFor({ timeout: 20000 });
+        try { await times.first().waitFor({ timeout: 20000 }); } catch (e) { if (preset) { console.log("no times on", label); continue; } throw e; }
         const h = (await times.evaluateAll(l => l.filter(e => !e.disabled && e.getAttribute("aria-disabled") !== "true").map(e => e.textContent.trim()))).sort()[0];
         if (h) return { d, h, text };
       }
